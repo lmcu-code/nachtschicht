@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nachtschicht Rundgang</title>
 <meta name="claude:search" content="Website der Agentur Nachtschicht für Gebrauchtwagenhändler in Köln. Man scrollt durch eine Beispielnacht von 18 bis 8 Uhr, eine große Uhr im Hintergrund läuft mit und die Seite wird dunkler; auf einem Handy laufen Anfragen ein. Danach Angebot, Beispiel-Bestandsseite, Ablauf mit kostenloser Vorschau, 3-Autos-Test und Abo, Kontakt. Gedämpftes Lila, Outline-Zeichnungen von Autos.">
-<meta name="theme-color" content="#2A2338">
+<meta name="theme-color" content="#231B37">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232A2338'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23EEEAF2' stroke-width='3.5' stroke-dasharray='42 15' transform='rotate(-58 16 16)'/%3E%3Ccircle cx='24' cy='10.5' r='3.4' fill='%23B7A9E8'/%3E%3C/svg%3E">
 <style>
 /* WELT    Ein Händlerhof von Feierabend bis Morgen. Die Seite wird beim Scrollen Stunde für Stunde dunkler.
@@ -17,7 +17,7 @@
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-html{background:#433B58;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 12px)}
+html{background:#2A2140;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 12px)}
 body{margin:0;background:transparent;color:var(--ink);font:400 17px/1.5 var(--disp);overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--lila);outline-offset:3px}
@@ -66,7 +66,7 @@ h1,h2,h3{text-wrap:balance}
 <div class="seite">
 <!-- Kopfleiste -->
 <style>
-.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:18px;padding:0 var(--rand);background:color-mix(in srgb,var(--bgjetzt,#433B58) 82%,transparent);backdrop-filter:none;border-bottom:1px solid var(--linie)}
+.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:18px;padding:0 var(--rand);background:color-mix(in srgb,var(--bgjetzt,#2A2140) 82%,transparent);backdrop-filter:none;border-bottom:1px solid var(--linie)}
 .marke{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:700 18px/1 var(--disp);font-variation-settings:"wdth" 108}
 .marke svg{width:24px;height:24px;flex:none}
 .nav .jetzt{margin-left:auto;font:500 15px/1 var(--mono);color:var(--grau);font-variant-numeric:tabular-nums}
@@ -342,6 +342,42 @@ h1,h2,h3{text-wrap:balance}
 </footer>
 </div>
 
+<!-- Flyer-Look: Farben, Schrift und Vibe wie auf dem Nachtschicht-Flyer -->
+<style id="flyer-look">
+:root{--ink:#F1EEF6;--grau:#C9C3D6;--lila:#B7A9E8;--lime:#C4EE52;--tief:#1A1426;--linie:rgba(241,238,246,.13)}
+:focus-visible{outline-color:var(--lime)}
+h1,h2,.start h1,.feierabend h2,.morgen h2,.kopf h2,.erzaehl h2{font-weight:800;font-stretch:78%;letter-spacing:-.012em}
+.start h1 span{color:var(--lime)}
+.start{background-image:
+ radial-gradient(circle at 8% 18%,rgba(241,238,246,.55) 0 1.4px,transparent 2px),
+ radial-gradient(circle at 23% 64%,rgba(241,238,246,.35) 0 1px,transparent 1.6px),
+ radial-gradient(circle at 41% 12%,rgba(241,238,246,.45) 0 1.2px,transparent 1.8px),
+ radial-gradient(circle at 57% 38%,rgba(196,238,82,.7) 0 1.8px,transparent 2.4px),
+ radial-gradient(circle at 72% 20%,rgba(241,238,246,.5) 0 1.5px,transparent 2px),
+ radial-gradient(circle at 86% 52%,rgba(241,238,246,.35) 0 1px,transparent 1.6px),
+ radial-gradient(circle at 93% 14%,rgba(196,238,82,.55) 0 1.5px,transparent 2px),
+ radial-gradient(circle at 14% 84%,rgba(196,238,82,.5) 0 1.4px,transparent 2px),
+ radial-gradient(circle at 64% 78%,rgba(241,238,246,.3) 0 1px,transparent 1.6px),
+ radial-gradient(circle at 34% 44%,rgba(241,238,246,.3) 0 1px,transparent 1.6px),
+ radial-gradient(420px 320px at 78% 60%,rgba(183,169,232,.16),transparent 70%)}
+.knopf{background:var(--lime);color:var(--tief);border-radius:12px;font-weight:800}
+@media (hover:hover){.knopf:hover{background:var(--ink)}.link:hover{color:var(--lime)}}
+.link{text-decoration-color:var(--lime)}
+.zahl b,.ring .mitte b{font-weight:800;font-stretch:78%}
+.schritte li::before{color:var(--lime);font-weight:800;font-stretch:78%}
+#ringVoll{stroke:var(--lime)}
+.handy{border-radius:32px;background:rgba(14,10,22,.55);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hinweis{border-radius:14px;background:rgba(241,238,246,.07)}
+.kunde{background:var(--lila);color:var(--tief);border-color:transparent;border-radius:16px 16px 5px 16px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.kunde .wer{color:#3A3050}
+.ki{background:rgba(241,238,246,.07);border:1px solid rgba(241,238,246,.13)}
+.ki .wer{color:var(--lila)}
+.status{background:var(--lime);color:var(--tief);border-radius:10px;font-weight:600}
+.browser,.wagen{border-radius:16px}
+.wagen{background:rgba(241,238,246,.04)}
+.wagen svg,.hof{color:var(--lila)}
+.nummer{font-weight:600}
+</style>
 <script>
 (function(){
 "use strict";
@@ -419,7 +455,7 @@ EREIGNISSE.filter(e => e.anfrage).forEach(e => { const a = (e.m / 840) * 2 * Mat
   rp.appendChild(svgEl("circle", { cx: 150 + 128 * Math.sin(a), cy: 150 - 128 * Math.cos(a), r: 9, fill: "#1B1626", stroke: "#EEEAF2", "stroke-width": 2.5 })); });
 
 /* Scrollen = Zeit */
-const hell = [67, 59, 88], dunkel = [16, 13, 24];
+const hell = [42, 33, 64], dunkel = [16, 12, 23];
 const html = document.documentElement, uhr = $(".uhr");
 const eZeit = $("#eZeit"), eTitel = $("#eTitel"), eText = $("#eText"), erz = $("#erzaehl");
 let schrittJetzt = -1, gezeigt = -1, wartet = false;

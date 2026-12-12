@@ -98,7 +98,6 @@ h1,h2,h3{text-wrap:balance}
 .wimpel{position:absolute;left:0;right:0;top:0;width:100%;height:56px}
 </style>
 <section class="start" id="start">
-  <svg class="wimpel" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" id="wimpel"></svg>
   <div class="innen">
     <p class="zeit">17:30 · Köln · gleich ist Feierabend</p>
     <h1>Bereit für mehr <span>Kunden?</span></h1>
@@ -432,7 +431,7 @@ for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, l = i % 5 ? 8 : 
   st.appendChild(svgEl("line", { x1: 200 + (r - l) * Math.sin(a), y1: 200 - (r - l) * Math.cos(a), x2: 200 + r * Math.sin(a), y2: 200 - r * Math.cos(a), stroke: "#EEEAF2", "stroke-width": i % 5 ? 1 : 2.5 })); }
 
 /* Wimpelkette am Hof */
-(function(){ const w = $("#wimpel"), n = 24, farben = ["#B7A9E8", "#C2BDD0"];
+(function(){ const w = $("#wimpel"); if (!w) return; const n = 24, farben = ["#B7A9E8", "#C2BDD0"];
   w.appendChild(svgEl("path", { d: "M0 10 Q600 40 1200 10", fill: "none", stroke: "#C2BDD0", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }));
   const q = u => [1200 * u, (1-u)*(1-u)*10 + 2*(1-u)*u*40 + u*u*10];
   for (let i = 0; i < n; i++) { const a = q((i + .2) / n), b = q((i + .8) / n);

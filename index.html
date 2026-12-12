@@ -318,6 +318,14 @@ h1,h2,h3{text-wrap:balance}
 .stufe p{margin:0;font-size:14.5px;color:var(--grau)}
 .stufe.top{background:var(--lime);border-color:transparent;color:var(--tief)}
 .stufe.top .pkt,.stufe.top p{color:#3A3050}
+.treue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;margin:0 0 clamp(30px,5vw,48px);padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,rgba(183,169,232,.22),rgba(183,169,232,.06));border:1px solid rgba(183,169,232,.35)}
+.treue .kal{grid-row:span 2;display:grid;place-items:center;width:86px;border-radius:14px;overflow:hidden;background:var(--ink);color:var(--tief);transform:rotate(-4deg);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.treue .kal span{display:block;width:100%;padding:5px 0;background:var(--lime);text-align:center;font:600 10px/1.2 var(--mono);letter-spacing:.08em}
+.treue .kal b{padding:8px 0 10px;font:800 34px/1 var(--disp);font-stretch:78%}
+.treue .pkt{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--lila)}
+.treue h3{margin:4px 0 4px;font:800 clamp(26px,3.4vw,34px)/1.02 var(--disp);font-stretch:78%;letter-spacing:-.01em}
+.treue p{grid-column:2;margin:0;max-width:40em;font-size:14.5px;color:var(--grau)}
+@media (max-width:560px){.treue{grid-template-columns:1fr;gap:14px}.treue .kal{grid-row:auto;width:76px}.treue p{grid-column:1}}
 .punkte-fuss{margin:20px 0 0;max-width:42em;font-size:14px;line-height:1.5;color:var(--grau)}
 </style>
 <section class="abschnitt punkte" id="punkte">
@@ -327,10 +335,15 @@ h1,h2,h3{text-wrap:balance}
       <div class="weg"><b>+1</b><div><h3>Vorschau-Termin</h3><p>Ein Händler, den Sie empfehlen, lässt sich von uns seine Vorschau zeigen.</p></div></div>
       <div class="weg"><b class="voll">+5</b><div><h3>Abo gebucht</h3><p>Der empfohlene Händler bucht das Abo.</p></div></div>
     </div>
+    <div class="treue">
+      <div class="kal" aria-hidden="true"><span>MONAT</span><b>3</b></div>
+      <div><span class="pkt">TREUE-BONUS</span><h3>Nach 3 Monaten: Ihr Hof&#8209;Video gratis.</h3></div>
+      <p>Bleiben Sie drei Monate im Abo, drehen wir Ihnen ein kurzes Video Ihrer besten Autos für die Startseite. Es läuft in Dauerschleife und gehört Ihnen.</p>
+    </div>
     <ol class="leiter">
       <li class="stufe"><span class="pkt">AB 2 PUNKTEN</span><h3>Extra-Reel</h3><p>Ein zusätzliches Reel für ein Auto Ihrer Wahl.</p></li>
       <li class="stufe"><span class="pkt">AB 5 PUNKTEN</span><h3>1 Monat gratis</h3><p>Ein Abo-Monat geht auf uns.</p></li>
-      <li class="stufe top"><span class="pkt">AB 10 PUNKTEN</span><h3>2 Monate gratis</h3><p>Dazu ein Hof-Video für Ihre Startseite.</p></li>
+      <li class="stufe top"><span class="pkt">AB 10 PUNKTEN</span><h3>2 Monate gratis</h3><p>Zwei Abo-Monate gehen auf uns.</p></li>
     </ol>
     <p class="punkte-fuss">Punkte gibt es für Kunden mit laufendem Abo. Sagen Sie uns einfach Bescheid, wen Sie empfehlen. Ihren Punktestand erfahren Sie jederzeit telefonisch oder per WhatsApp.</p>
   </div>

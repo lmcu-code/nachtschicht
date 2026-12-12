@@ -79,7 +79,7 @@ h1,h2,h3{text-wrap:balance}
 <header class="nav">
   <a class="marke" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="#EEEAF2" stroke-width="3.4" stroke-dasharray="47 16" transform="rotate(-58 16 16)"/><circle cx="25" cy="10" r="3.6" fill="#B7A9E8"/></svg>nachtschicht</a>
   <span class="jetzt" id="jetzt" aria-hidden="true">17:30</span>
-  <nav aria-label="Abschnitte"><a href="#angebot">Angebot</a><a href="#beispiel">Beispiel</a><a href="#ablauf">Ablauf</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Abschnitte"><a href="#angebot">Angebot</a><a href="#beispiel">Beispiel</a><a href="#ablauf">Ablauf</a><a href="#punkte">Punkte</a><a href="#kontakt">Kontakt</a></nav>
   <a class="knopf" href="#kontakt">Anrufen</a>
 </header>
 
@@ -299,7 +299,40 @@ h1,h2,h3{text-wrap:balance}
       <li><div><h3>3-Autos-Test · 290 €</h3><p>Ihre drei Autos, die am längsten stehen, bekommen vier Wochen lang eine eigene Seite, ein Reel und Anzeigen im Umkreis. Kein Vertrag. Am Ende sehen Sie Anfragen und Probefahrten auf einem Blatt.</p></div></li>
       <li><div><h3>Abo · 399 € im Monat</h3><p>Wenn der Test überzeugt: dasselbe für Ihren ganzen Bestand, dazu KI-Assistent und Morgenbericht. Laufzeit sechs Monate.</p></div></li>
     </ol>
-    <p class="hinweis-klein">Das Werbebudget zahlen Sie direkt an Meta über Ihr eigenes Werbekonto, im Test rund 300 €. Empfehlen Sie uns einen Händler, der das Abo bucht, bekommen Sie einen Monat gratis.</p>
+    <p class="hinweis-klein">Das Werbebudget zahlen Sie direkt an Meta über Ihr eigenes Werbekonto, im Test rund 300 €. Für Empfehlungen gibt es Punkte, <a class="link" href="#punkte">mehr dazu unten</a>.</p>
+  </div>
+</section>
+
+<!-- Empfehlungs-Punkte -->
+<style>
+.punkte .wege{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:clamp(30px,5vw,48px)}
+.weg{display:flex;align-items:center;gap:18px;padding:18px 20px;border:1px solid var(--linie);border-radius:16px;background:rgba(241,238,246,.04)}
+.weg b{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--lila);color:var(--tief);font:800 26px/1 var(--disp);font-stretch:78%}
+.weg b.voll{background:var(--lime)}
+.weg h3{margin:0 0 3px;font:700 18px/1.25 var(--disp)}
+.weg p{margin:0;font-size:14.5px;color:var(--grau)}
+.leiter{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.stufe{position:relative;display:grid;gap:8px;align-content:start;padding:22px 20px 20px;border-radius:16px;border:1px solid var(--linie);background:rgba(241,238,246,.04)}
+.stufe .pkt{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--lila)}
+.stufe h3{margin:0;font:800 30px/1.02 var(--disp);font-stretch:78%;letter-spacing:-.01em}
+.stufe p{margin:0;font-size:14.5px;color:var(--grau)}
+.stufe.top{background:var(--lime);border-color:transparent;color:var(--tief)}
+.stufe.top .pkt,.stufe.top p{color:#3A3050}
+.punkte-fuss{margin:20px 0 0;max-width:42em;font-size:14px;line-height:1.5;color:var(--grau)}
+</style>
+<section class="abschnitt punkte" id="punkte">
+  <div class="innen">
+    <div class="kopf"><p class="zeit">Empfehlungs-Punkte</p><h2>Empfehlen lohnt sich.</h2><p>Sie kennen andere Händler? Für jede Empfehlung sammeln Sie Punkte und lösen sie gegen Extras oder Gratismonate ein.</p></div>
+    <div class="wege">
+      <div class="weg"><b>+1</b><div><h3>Vorschau-Termin</h3><p>Ein Händler, den Sie empfehlen, lässt sich von uns seine Vorschau zeigen.</p></div></div>
+      <div class="weg"><b class="voll">+5</b><div><h3>Abo gebucht</h3><p>Der empfohlene Händler bucht das Abo.</p></div></div>
+    </div>
+    <ol class="leiter">
+      <li class="stufe"><span class="pkt">AB 2 PUNKTEN</span><h3>Extra-Reel</h3><p>Ein zusätzliches Reel für ein Auto Ihrer Wahl.</p></li>
+      <li class="stufe"><span class="pkt">AB 5 PUNKTEN</span><h3>1 Monat gratis</h3><p>Ein Abo-Monat geht auf uns.</p></li>
+      <li class="stufe top"><span class="pkt">AB 10 PUNKTEN</span><h3>2 Monate gratis</h3><p>Dazu ein Hof-Video für Ihre Startseite.</p></li>
+    </ol>
+    <p class="punkte-fuss">Punkte gibt es für Kunden mit laufendem Abo. Sagen Sie uns einfach Bescheid, wen Sie empfehlen. Ihren Punktestand erfahren Sie jederzeit telefonisch oder per WhatsApp.</p>
   </div>
 </section>
 

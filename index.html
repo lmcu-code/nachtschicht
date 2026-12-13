@@ -806,14 +806,13 @@ const NACHT = { "18:00": "Jetzt geht's los: Dein Laden ist zu, aber wir arbeiten
   "23:05": "Auch auf WhatsApp ist jemand da. Was er nicht sicher weiß, wie eine Finanzierung, gibt er an dich weiter und plant den Rückruf. Du behältst die Kontrolle.",
   "01:00": "Nachts ist es ruhig, und das ist völlig okay. Wichtig ist nur: Keine Anfrage geht verloren.",
   "07:12": "Morgens um sieben fragt schon jemand nach Inzahlungnahme. Bevor du da bist, ist die Antwort raus und alles liegt für dich bereit." };
-let letzterScroll = 0;
-addEventListener("scroll", () => { letzterScroll = performance.now();
-  if (innerWidth < 900 && blase.classList.contains("an") && !bWahl.children.length) { blase.classList.remove("an"); clearInterval(tipper); spricht = 0; } }, { passive: true });
+let gezeigtBei = 0;
+addEventListener("scroll", () => { // Blase blendet aus, wenn man deutlich am Erklärten vorbei ist
+  if (innerWidth < 900 && aktuell && blase.classList.contains("an") && !bWahl.children.length && Math.abs(scrollY - gezeigtBei) > innerHeight * .55) { blase.classList.remove("an"); clearInterval(tipper); spricht = 0; } }, { passive: true });
 let leise = false, weggeklickt = 0, aktuell = null, kandidat = null, kTimer = 0;
 const darf = () => !leise && box.classList.contains("dock") && !chat.classList.contains("auf");
 function erklaere(key, text) { if (key === aktuell || !darf()) return;
-  if (innerWidth < 900 && performance.now() - letzterScroll < 900) { clearTimeout(kTimer); kTimer = setTimeout(() => { if (kandidat === key) erklaere(key, text); }, 350); return; }
-  aktuell = key; freuen(1400); sag(text, [], innerWidth < 900 ? 4500 + text.length * 35 : undefined); }
+  aktuell = key; gezeigtBei = scrollY; freuen(1400); sag(text, [], innerWidth < 900 ? 4500 + text.length * 35 : undefined); }
 const ziele = new Map();
 const sichtbar = new Set();
 const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target));

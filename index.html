@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nachtschicht Rundgang</title>
 <meta name="claude:search" content="Website der Agentur Nachtschicht für Gebrauchtwagenhändler in Köln. Man scrollt durch eine Beispielnacht von 18 bis 8 Uhr, eine große Uhr im Hintergrund läuft mit und die Seite wird dunkler; auf einem Handy laufen Anfragen ein. Danach Angebot, Beispiel-Bestandsseite, Ablauf mit kostenloser Vorschau, 3-Autos-Test und Abo, Kontakt. Gedämpftes Lila, Outline-Zeichnungen von Autos.">
-<meta name="theme-color" content="#231B37">
+<meta name="theme-color" content="#221B34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232A2338'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23EEEAF2' stroke-width='3.5' stroke-dasharray='42 15' transform='rotate(-58 16 16)'/%3E%3Ccircle cx='24' cy='10.5' r='3.4' fill='%23B7A9E8'/%3E%3C/svg%3E">
 <style>
 /* WELT    Ein Händlerhof von Feierabend bis Morgen. Die Seite wird beim Scrollen Stunde für Stunde dunkler.
@@ -17,7 +17,7 @@
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-html{background:#2A2140;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 12px)}
+html{background:#221B34;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 12px)}
 body{margin:0;background:transparent;color:var(--ink);font:400 17px/1.5 var(--disp);overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--lila);outline-offset:3px}
@@ -38,6 +38,21 @@ h1,h2,h3{text-wrap:balance}
   <symbol id="kombi" viewBox="0 0 120 52"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 40 H18 A11 11 0 0 1 40 40 H80 A11 11 0 0 1 102 40 H114 V30 Q114 25 108 24 L96 22 L84 10 Q82 8 78 8 H20 Q14 8 12 12 L8 22 Q6 25 6 30 Z"/><path d="M15 22 L19 12 H38 V22 Z M42 12 H58 V22 H42 Z M62 12 H78 Q81 12 83 15 L88 22 H62 Z M108 29 H113 M7 29 H10"/><circle cx="29" cy="41" r="7"/><circle cx="91" cy="41" r="7"/></g></symbol>
   <symbol id="suv" viewBox="0 0 120 56"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 44 H17 A12 12 0 0 1 41 44 H79 A12 12 0 0 1 103 44 H114 V30 Q114 25 108 24 L98 22 L88 8 Q86 6 82 6 H26 Q20 6 18 10 L12 22 Q6 24 6 30 Z"/><path d="M18 22 L23 11 H45 V22 Z M49 11 H66 V22 H49 Z M70 11 H82 Q85 11 86 13 L92 22 H70 Z M108 30 H113 M7 30 H10 M30 2 H78"/><circle cx="29" cy="45" r="8"/><circle cx="91" cy="45" r="8"/></g></symbol>
 </svg>
+
+<!-- Himmel: langsam treibendes Licht und Sterne, die mit der Nacht kommen -->
+<style>
+.himmel{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.himmel i{position:absolute;border-radius:50%}
+.himmel .l1{width:80vmax;height:80vmax;left:-25vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(183,169,232,.16),rgba(183,169,232,0));animation:treib1 38s ease-in-out infinite alternate}
+.himmel .l2{width:70vmax;height:70vmax;right:-25vmax;bottom:-32vmax;background:radial-gradient(closest-side,rgba(120,100,200,.2),rgba(120,100,200,0));animation:treib2 46s ease-in-out infinite alternate}
+.himmel .l3{width:45vmax;height:45vmax;left:38%;top:28%;background:radial-gradient(closest-side,rgba(241,238,246,.05),rgba(241,238,246,0));animation:treib1 30s ease-in-out infinite alternate-reverse}
+@keyframes treib1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes treib2{to{transform:translate(-16vmax,-12vmax) scale(.9)}}
+.himmel b{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;opacity:calc(.2 + var(--d,0) * .75);animation:funkel 4.5s ease-in-out infinite}
+.himmel b+b{animation-duration:6.5s;animation-delay:-2s}
+@keyframes funkel{50%{opacity:calc(.05 + var(--d,0) * .25)}}
+</style>
+<div class="himmel" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><b id="sterne1"></b><b id="sterne2"></b></div>
 
 <!-- Uhr im Hintergrund -->
 <style>
@@ -66,7 +81,7 @@ h1,h2,h3{text-wrap:balance}
 <div class="seite">
 <!-- Kopfleiste -->
 <style>
-.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:18px;padding:0 var(--rand);background:color-mix(in srgb,var(--bgjetzt,#2A2140) 82%,transparent);backdrop-filter:none;border-bottom:1px solid var(--linie)}
+.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:18px;padding:0 var(--rand);background:color-mix(in srgb,var(--bgjetzt,#221B34) 82%,transparent);backdrop-filter:none;border-bottom:1px solid var(--linie)}
 .marke{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:700 18px/1 var(--disp);font-variation-settings:"wdth" 108}
 .marke svg{width:24px;height:24px;flex:none}
 .nav .jetzt{margin-left:auto;font:500 15px/1 var(--mono);color:var(--grau);font-variant-numeric:tabular-nums}
@@ -95,13 +110,12 @@ h1,h2,h3{text-wrap:balance}
 .runter{display:flex;align-items:center;gap:12px;margin-top:18px;font:500 13px/1 var(--mono);color:var(--grau)}
 .runter i{width:1.5px;height:38px;background:var(--grau);animation:tropf 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes tropf{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.wimpel{position:absolute;left:0;right:0;top:0;width:100%;height:56px}
 </style>
 <section class="start" id="start">
   <div class="innen">
     <p class="zeit">17:30 · Köln · gleich ist Feierabend</p>
     <h1>Bereit für mehr <span>Kunden?</span></h1>
-    <p>Scrollen Sie durch eine Nacht auf Ihrem Hof. Die Uhr im Hintergrund läuft mit.</p>
+    <p>Scroll mal durch eine Nacht auf deinem Hof. Die Uhr im Hintergrund läuft mit.</p>
     <div class="runter" aria-hidden="true"><i></i>Runterscrollen</div>
   </div>
 </section>
@@ -124,7 +138,7 @@ h1,h2,h3{text-wrap:balance}
 <section class="abschnitt feierabend" id="feierabend">
   <div class="innen">
     <p class="zeit">18:00 · Hof geschlossen</p>
-    <h2>Feierabend. Ihre Autos stehen.</h2>
+    <h2>Feierabend. Deine Autos stehen.</h2>
     <div class="hof" aria-hidden="true">
       <svg viewBox="0 0 120 52"><use href="#kompakt"/></svg>
       <svg viewBox="0 0 120 56"><use href="#suv"/></svg>
@@ -175,10 +189,10 @@ h1,h2,h3{text-wrap:balance}
     <div class="erzaehl" id="erzaehl" aria-live="polite">
       <p class="zeit" id="eZeit">18:00 · Schichtbeginn</p>
       <h2 id="eTitel">Der Hof ist zu.</h2>
-      <p id="eText">Ab jetzt arbeitet Nachtschicht für Sie. Sie müssen nichts tun.</p>
+      <p id="eText">Ab jetzt arbeiten wir für dich. Du kannst die Füße hochlegen.</p>
     </div>
     <div class="handy">
-      <div class="handy-kopf"><span>Ihr Handy</span><span id="hZeit">18:00</span></div>
+      <div class="handy-kopf"><span>Dein Handy</span><span id="hZeit">18:00</span></div>
       <div class="strom" id="strom"></div>
     </div>
   </div>
@@ -214,15 +228,15 @@ h1,h2,h3{text-wrap:balance}
     </div>
     <div class="text">
       <p class="zeit">07:30 · Morgenbericht</p>
-      <h2>Ihr Bericht liegt vor.</h2>
-      <p>Bevor Sie aufschließen, wissen Sie, was in der Nacht passiert ist. Die Zahlen sind aus dieser Beispielnacht.</p>
+      <h2>Dein Bericht ist da.</h2>
+      <p>Bevor du aufschließt, weißt du schon, was nachts los war. Die Zahlen sind aus dieser Beispielnacht.</p>
       <ul class="bericht">
         <li><span>Anfragen</span><b>5</b></li>
         <li><span>Probefahrt gebucht</span><b>Sa 11:30</b></li>
         <li><span>Rückruf eingeplant</span><b>9:00</b></li>
         <li><span>Ankauf-Anfragen</span><b>2</b></li>
       </ul>
-      <div class="reihe"><a class="knopf" href="#kontakt">Wie sähe Ihre Nacht aus?</a><a class="link" href="#angebot">Was wir machen</a></div>
+      <div class="reihe"><a class="knopf" href="#kontakt">Wie sähe deine Nacht aus?</a><a class="link" href="#angebot">Was wir machen</a></div>
     </div>
   </div>
 </section>
@@ -240,13 +254,13 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section class="abschnitt" id="angebot">
   <div class="innen">
-    <div class="kopf"><p class="zeit">08:00 · Guten Morgen</p><h2>Was wir für Ihren Hof machen.</h2><p>Wir sind drei Leute aus Köln. Fünf Bausteine, um die Sie sich nicht kümmern müssen.</p></div>
+    <div class="kopf"><p class="zeit">08:00 · Guten Morgen</p><h2>Was wir für deinen Hof machen.</h2><p>Wir sind drei Leute aus Köln. Fünf Bausteine, um die du dich nicht kümmern musst.</p></div>
     <ul class="leistungen">
-      <li><span class="zeit">18:30</span><div><h3>Website</h3></div><p>Ihr Bestand mit Preisen und einem Knopf für die Probefahrt. So gebaut, dass Google sie findet.</p></li>
-      <li><span class="zeit">19:15</span><div><h3>Reels</h3></div><p>Aus Ihren Fahrzeugfotos, für Instagram und TikTok. Wir bereiten vor, Sie geben frei.</p></li>
-      <li><span class="zeit">20:45</span><div><h3>Ankauf</h3></div><p>Anzeigen bringen Privatverkäufer aus Ihrer Gegend direkt zu Ihnen.</p></li>
+      <li><span class="zeit">18:30</span><div><h3>Website</h3></div><p>Dein Bestand mit Preisen und einem Knopf für die Probefahrt. So gebaut, dass Google sie findet.</p></li>
+      <li><span class="zeit">19:15</span><div><h3>Reels</h3></div><p>Aus deinen Fahrzeugfotos, für Instagram und TikTok. Wir bereiten vor, du gibst frei.</p></li>
+      <li><span class="zeit">20:45</span><div><h3>Ankauf</h3></div><p>Anzeigen bringen Privatverkäufer aus deiner Gegend direkt zu dir.</p></li>
       <li><span class="zeit">22:41</span><div><h3>KI-Assistent</h3></div><p>Antwortet sofort, bucht Termine und sagt offen, dass er eine KI ist.</p></li>
-      <li><span class="zeit">07:30</span><div><h3>Morgenbericht</h3></div><p>Jeden Morgen auf Ihrem Handy: Anfragen, Termine und was funktioniert.</p></li>
+      <li><span class="zeit">07:30</span><div><h3>Morgenbericht</h3></div><p>Jeden Morgen auf deinem Handy: Anfragen, Termine und was funktioniert.</p></li>
     </ul>
   </div>
 </section>
@@ -268,7 +282,7 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section class="abschnitt" id="beispiel">
   <div class="innen">
-    <div class="kopf"><h2>So sieht Ihre Seite aus.</h2><p>Ein Beispiel mit Platzhaltern. Ihre Fahrzeuge kommen aus Ihren eigenen Daten, wir kopieren nichts von Portalen.</p></div>
+    <div class="kopf"><h2>So sieht deine Seite aus.</h2><p>Ein Beispiel mit Platzhaltern. Deine Fahrzeuge kommen aus deinen eigenen Daten, wir kopieren nichts von Portalen.</p></div>
     <div class="browser">
       <div class="leiste" aria-hidden="true"><i></i><i></i><i></i><span>ihr-autohaus.de/bestand</span></div>
       <div class="bestand">
@@ -293,13 +307,13 @@ h1,h2,h3{text-wrap:balance}
 <section class="abschnitt" id="ablauf">
   <div class="innen">
     <div class="kopf"><h2>So starten wir.</h2><p>Erst testen, dann entscheiden.</p></div>
-    <p style="margin:0 0 26px;max-width:40em;padding:16px 18px;border-radius:10px;background:#C4EE52;color:#1B1626;font-weight:600;line-height:1.45"><span style="display:block;margin-bottom:4px;font:600 12px/1.2 var(--mono);letter-spacing:.06em">WEIHNACHTSANGEBOT · ZUSAGE BIS 31.12.</span>Der Januar geht auf uns: einen Monat alles testen, ohne Vertrag. Danach entscheiden Sie, ob Sie bleiben.</p>
+    <p style="margin:0 0 26px;max-width:40em;padding:16px 18px;border-radius:10px;background:#C4EE52;color:#1B1626;font-weight:600;line-height:1.45"><span style="display:block;margin-bottom:4px;font:600 12px/1.2 var(--mono);letter-spacing:.06em">WEIHNACHTSANGEBOT · ZUSAGE BIS 31.12.</span>Der Januar geht auf uns: einen Monat alles testen, ohne Vertrag. Danach entscheidest du, ob du bleibst.</p>
     <ol class="schritte">
-      <li><div><h3>Vorschau · 0 €</h3><p>Wir bauen eine Vorschau Ihrer neuen Seite. <span class="ap">Ernst</span> zeigt sie Ihnen direkt auf Ihrem Hof.</p></div></li>
-      <li><div><h3>3-Autos-Test · 290 €</h3><p>Ihre drei Autos, die am längsten stehen, bekommen vier Wochen lang eine eigene Seite, ein Reel und Anzeigen im Umkreis. Kein Vertrag. Am Ende sehen Sie Anfragen und Probefahrten auf einem Blatt.</p></div></li>
-      <li><div><h3>Abo · 399 € im Monat</h3><p>Wenn der Test überzeugt: dasselbe für Ihren ganzen Bestand, dazu KI-Assistent und Morgenbericht. Laufzeit sechs Monate.</p></div></li>
+      <li><div><h3>Vorschau · 0 €</h3><p>Wir bauen eine Vorschau deiner neuen Seite. <span class="ap">Ernst</span> zeigt sie dir direkt bei dir auf dem Hof.</p></div></li>
+      <li><div><h3>3-Autos-Test · 290 €</h3><p>Deine drei Autos, die am längsten stehen, bekommen vier Wochen lang eine eigene Seite, ein Reel und Anzeigen im Umkreis. Kein Vertrag. Am Ende siehst du Anfragen und Probefahrten auf einem Blatt.</p></div></li>
+      <li><div><h3>Abo · 399 € im Monat</h3><p>Wenn der Test überzeugt: dasselbe für deinen ganzen Bestand, dazu KI-Assistent und Morgenbericht. Laufzeit sechs Monate.</p></div></li>
     </ol>
-    <p class="hinweis-klein">Das Werbebudget zahlen Sie direkt an Meta über Ihr eigenes Werbekonto, im Test rund 300 €. Für Empfehlungen gibt es Punkte, <a class="link" href="#punkte">mehr dazu unten</a>.</p>
+    <p class="hinweis-klein">Das Werbebudget zahlst du direkt an Meta über dein eigenes Werbekonto, im Test rund 300 €. Für Empfehlungen gibt es Punkte, <a class="link" href="#punkte">mehr dazu unten</a>.</p>
   </div>
 </section>
 
@@ -330,22 +344,22 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section class="abschnitt punkte" id="punkte">
   <div class="innen">
-    <div class="kopf"><p class="zeit">Empfehlungs-Punkte</p><h2>Empfehlen lohnt sich.</h2><p>Sie kennen andere Händler? Für jede Empfehlung sammeln Sie Punkte und lösen sie gegen Extras oder Gratismonate ein.</p></div>
+    <div class="kopf"><p class="zeit">Empfehlungs-Punkte</p><h2>Empfehlen lohnt sich.</h2><p>Du kennst andere Händler? Für jede Empfehlung sammelst du Punkte und löst sie gegen Extras oder Gratismonate ein.</p></div>
     <div class="wege">
-      <div class="weg"><b>+1</b><div><h3>Vorschau-Termin</h3><p>Ein Händler, den Sie empfehlen, lässt sich von uns seine Vorschau zeigen.</p></div></div>
+      <div class="weg"><b>+1</b><div><h3>Vorschau-Termin</h3><p>Ein Händler, den du empfiehlst, lässt sich von uns seine Vorschau zeigen.</p></div></div>
       <div class="weg"><b class="voll">+5</b><div><h3>Abo gebucht</h3><p>Der empfohlene Händler bucht das Abo.</p></div></div>
     </div>
     <div class="treue">
       <div class="kal" aria-hidden="true"><span>MONAT</span><b>3</b></div>
-      <div><span class="pkt">TREUE-BONUS</span><h3>Nach 3 Monaten: Ihr Hof&#8209;Video gratis.</h3></div>
-      <p>Bleiben Sie drei Monate im Abo, drehen wir Ihnen ein kurzes Video Ihrer besten Autos für die Startseite. Es läuft in Dauerschleife und gehört Ihnen.</p>
+      <div><span class="pkt">TREUE-BONUS</span><h3>Nach 3 Monaten: Dein Hof&#8209;Video gratis.</h3></div>
+      <p>Bleibst du drei Monate im Abo, drehen wir dir ein kurzes Video deiner besten Autos für die Startseite. Es läuft in Dauerschleife und gehört dir.</p>
     </div>
     <ol class="leiter">
-      <li class="stufe"><span class="pkt">AB 2 PUNKTEN</span><h3>Extra-Reel</h3><p>Ein zusätzliches Reel für ein Auto Ihrer Wahl.</p></li>
+      <li class="stufe"><span class="pkt">AB 2 PUNKTEN</span><h3>Extra-Reel</h3><p>Ein zusätzliches Reel für ein Auto deiner Wahl.</p></li>
       <li class="stufe"><span class="pkt">AB 5 PUNKTEN</span><h3>1 Monat gratis</h3><p>Ein Abo-Monat geht auf uns.</p></li>
       <li class="stufe top"><span class="pkt">AB 10 PUNKTEN</span><h3>2 Monate gratis</h3><p>Zwei Abo-Monate gehen auf uns.</p></li>
     </ol>
-    <p class="punkte-fuss">Punkte gibt es für Kunden mit laufendem Abo. Sagen Sie uns einfach Bescheid, wen Sie empfehlen. Ihren Punktestand erfahren Sie jederzeit telefonisch oder per WhatsApp.</p>
+    <p class="punkte-fuss">Punkte gibt es für Kunden mit laufendem Abo. Sag uns einfach Bescheid, wen du empfiehlst. Deinen Punktestand erfährst du jederzeit telefonisch oder per WhatsApp.</p>
   </div>
 </section>
 
@@ -359,7 +373,7 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section class="abschnitt kontakt" id="kontakt">
   <div class="innen">
-    <div class="kopf" style="margin:0"><h2>Reden wir.</h2><p>Rufen Sie an oder schreiben Sie per WhatsApp. <span class="ap">Ernst</span> zeigt Ihnen die Vorschau für Ihren Hof und sucht mit Ihnen die drei Autos für den Test aus.</p></div>
+    <div class="kopf" style="margin:0"><h2>Reden wir.</h2><p>Ruf einfach an oder schreib per WhatsApp. <span class="ap">Ernst</span> zeigt dir die Vorschau für deinen Hof und sucht mit dir die drei Autos für den Test aus.</p></div>
     <div style="display:grid;gap:18px">
       <p class="nummer" id="kNummer"><span class="offen">[Telefonnummer]</span></p>
       <div class="reihe"><a class="knopf" id="kTel" href="#kontakt">Anrufen</a><a class="link" id="kWa" href="#kontakt">WhatsApp</a><a class="link" id="kMail" href="#kontakt">E-Mail</a></div>
@@ -438,17 +452,17 @@ const NS = {
 
 /* Die Nacht. m = Minuten seit 18:00 */
 const SCHRITTE = [
-  { m:0,   z:"18:00 · Schichtbeginn", t:"Der Hof ist zu.", x:"Ab jetzt arbeitet Nachtschicht für Sie. Sie müssen nichts tun." },
-  { m:30,  z:"18:30 · Website", t:"Ihr Hof wird gefunden.", x:"Wer in Köln einen Kombi sucht, landet auf Ihrer Seite: Bestand, Preise, ein Knopf für die Probefahrt." },
-  { m:75,  z:"19:15 · Reels", t:"Ihr Kombi läuft auf Instagram.", x:"Aus Ihren Fahrzeugfotos machen wir Reels. Wir bereiten vor, Sie geben frei." },
-  { m:165, z:"20:45 · Ankauf", t:"Ein Verkäufer meldet sich.", x:"Unsere Anzeige bringt Privatverkäufer aus Ihrer Gegend direkt zu Ihnen." },
+  { m:0,   z:"18:00 · Schichtbeginn", t:"Der Hof ist zu.", x:"Ab jetzt arbeiten wir für dich. Du kannst die Füße hochlegen." },
+  { m:30,  z:"18:30 · Website", t:"Dein Hof wird gefunden.", x:"Wer in Köln einen Kombi sucht, landet auf deiner Seite: Bestand, Preise, ein Knopf für die Probefahrt." },
+  { m:75,  z:"19:15 · Reels", t:"Dein Kombi läuft auf Instagram.", x:"Aus deinen Fahrzeugfotos machen wir Reels. Wir bereiten alles vor, du gibst nur noch frei." },
+  { m:165, z:"20:45 · Ankauf", t:"Ein Verkäufer meldet sich.", x:"Unsere Anzeige bringt Privatverkäufer aus deiner Gegend direkt zu dir." },
   { m:281, z:"22:41 · KI-Assistent", t:"Ein Kunde fragt nach.", x:"Der Assistent antwortet sofort und sagt offen, dass er eine KI ist." },
-  { m:305, z:"23:05 · WhatsApp", t:"Auch um elf ist jemand da.", x:"Preisfragen gibt er an Ihren Verkäufer weiter und plant den Rückruf." },
-  { m:420, z:"01:00 · Ruhe", t:"Ihr Hof schläft. Die Seite nicht.", x:"Nachts kommt wenig rein. Aber nichts geht verloren." },
-  { m:792, z:"07:12 · Erste Anfrage", t:"Der Erste ist früher wach als Sie.", x:"Bevor Sie aufschließen, ist die Antwort schon raus." }
+  { m:305, z:"23:05 · WhatsApp", t:"Auch um elf ist jemand da.", x:"Preisfragen gibt er an deinen Verkäufer weiter und plant den Rückruf." },
+  { m:420, z:"01:00 · Ruhe", t:"Dein Hof schläft. Die Seite nicht.", x:"Nachts kommt wenig rein. Aber nichts geht verloren." },
+  { m:792, z:"07:12 · Erste Anfrage", t:"Der Erste ist früher wach als du.", x:"Bevor du aufschließt, ist die Antwort schon raus." }
 ];
 const EREIGNISSE = [
-  { m:0,   a:"hinweis", w:"18:00", x:"Nachtschicht ist aktiv · Ihr Hof ist online" },
+  { m:0,   a:"hinweis", w:"18:00", x:"Nachtschicht ist aktiv · Dein Hof ist online" },
   { m:31,  a:"hinweis", w:"18:31", x:"Website · Jemand aus Ehrenfeld sieht sich den 320d an" },
   { m:75,  a:"hinweis", w:"19:15", x:"Reel online · Kombi der Woche" },
   { m:96,  a:"hinweis", w:"19:36", x:"Reel bringt neue Anfrage · Instagram", anfrage:true },
@@ -476,13 +490,8 @@ const st = $("#striche");
 for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, l = i % 5 ? 8 : 18, r = 196;
   st.appendChild(svgEl("line", { x1: 200 + (r - l) * Math.sin(a), y1: 200 - (r - l) * Math.cos(a), x2: 200 + r * Math.sin(a), y2: 200 - r * Math.cos(a), stroke: "#EEEAF2", "stroke-width": i % 5 ? 1 : 2.5 })); }
 
-/* Wimpelkette am Hof */
-(function(){ const w = $("#wimpel"); if (!w) return; const n = 24, farben = ["#B7A9E8", "#C2BDD0"];
-  w.appendChild(svgEl("path", { d: "M0 10 Q600 40 1200 10", fill: "none", stroke: "#C2BDD0", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }));
-  const q = u => [1200 * u, (1-u)*(1-u)*10 + 2*(1-u)*u*40 + u*u*10];
-  for (let i = 0; i < n; i++) { const a = q((i + .2) / n), b = q((i + .8) / n);
-    w.appendChild(svgEl("path", { d: `M${a[0]} ${a[1]} L${(a[0]+b[0])/2} ${(a[1]+b[1])/2 + 22} L${b[0]} ${b[1]}`, fill: "none", stroke: farben[i % 2], "stroke-width": 1.5, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" })); }
-})();
+/* Sterne verteilen, ein paar in Flyer-Grün */
+for (const id of ["sterne1", "sterne2"]) { const s = []; for (let i = 0; i < 70; i++) { const gruen = Math.random() < .12; s.push(`${(Math.random() * 100).toFixed(2)}vw ${(Math.random() * 100).toFixed(2)}vh 0 ${Math.random() < .2 ? .6 : 0}px ${gruen ? "rgba(196,238,82,.7)" : `rgba(241,238,246,${(.35 + Math.random() * .6).toFixed(2)})`}`); } document.getElementById(id).style.boxShadow = s.join(","); }
 
 /* Handy-Strom vorbereiten */
 const strom = $("#strom");
@@ -500,7 +509,7 @@ EREIGNISSE.filter(e => e.anfrage).forEach(e => { const a = (e.m / 840) * 2 * Mat
   rp.appendChild(svgEl("circle", { cx: 150 + 128 * Math.sin(a), cy: 150 - 128 * Math.cos(a), r: 9, fill: "#1B1626", stroke: "#EEEAF2", "stroke-width": 2.5 })); });
 
 /* Scrollen = Zeit */
-const hell = [42, 33, 64], dunkel = [16, 12, 23];
+const hell = [34, 27, 52], dunkel = [12, 9, 18];
 const html = document.documentElement, uhr = $(".uhr");
 const eZeit = $("#eZeit"), eTitel = $("#eTitel"), eText = $("#eText"), erz = $("#erzaehl");
 let schrittJetzt = -1, gezeigt = -1, wartet = false;
@@ -520,7 +529,7 @@ function malen(){
   const d = Math.min(1, Math.max(0, (m + 30) / 870));
   const c = hell.map((h, i) => Math.round(h + (dunkel[i] - h) * d));
   const farbe = `rgb(${c[0]},${c[1]},${c[2]})`;
-  html.style.background = farbe; html.style.setProperty("--bgjetzt", farbe);
+  html.style.background = farbe; html.style.setProperty("--bgjetzt", farbe); html.style.setProperty("--d", d.toFixed(3));
   uhr.style.setProperty("--uo", (0.1 + 0.06 * d).toFixed(3));
   const t = (1080 + mi) % 1440, h = t / 60;
   $("#stunde").style.transform = `rotate(${(h % 12) * 30}deg)`;
@@ -556,5 +565,233 @@ const demos = $("#demos");
 NS.demos.forEach(d => { const p = neu("p"); p.appendChild(document.createTextNode(d.text + ": ")); const a = neu("a", "link", d.name); a.href = d.url; a.target = "_blank"; a.rel = "noopener"; p.appendChild(a); demos.appendChild(p); });
 })();
 </script>
+
+<!-- ===== Nox: der Begleiter (3D) ===== -->
+<style>
+.nox{position:fixed;z-index:40;right:var(--nx-r,4vw);top:var(--nx-t,auto);bottom:var(--nx-b,auto);width:var(--nx-s,150px);height:var(--nx-s,150px);transition:width .9s cubic-bezier(.65,0,.25,1),height .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1),right .9s cubic-bezier(.65,0,.25,1),bottom .9s cubic-bezier(.65,0,.25,1),opacity .6s;opacity:0}
+.nox.da{opacity:1}
+.nox canvas{width:100%!important;height:100%!important;display:block;cursor:pointer}
+.nox::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(183,169,232,.42),rgba(183,169,232,0));pointer-events:none;animation:schatten 3.4s ease-in-out infinite}
+@keyframes schatten{50%{transform:scaleX(.82);opacity:.7}}
+.nox.held{--nx-s:min(30vw,380px,48svh);--nx-r:6vw;--nx-t:calc(50svh - var(--nx-s) / 2 - 40px)}
+.nox.imchat{--nx-s:104px;--nx-r:calc(clamp(10px,2.5vw,28px) + min(380px,100vw - 20px) - 122px);--nx-b:calc(clamp(10px,2vw,22px) + min(560px,100svh - 150px) - 24px);--nx-t:auto;z-index:46}
+.nox.dock{--nx-s:clamp(112px,13vw,150px);--nx-r:clamp(10px,2.5vw,28px);--nx-b:clamp(10px,2vw,22px);--nx-t:auto}
+@media (max-width:899px){.nox.held{--nx-s:150px;--nx-r:3vw;--nx-t:calc(var(--nav) + 10px)}}
+.blase{position:fixed;z-index:41;max-width:min(300px,calc(100vw - 32px));padding:13px 16px 14px;border-radius:18px 18px 6px 18px;background:#EEEAF2;color:#1B1626;font:500 15.5px/1.4 var(--disp);box-shadow:0 14px 40px rgba(10,6,20,.35);opacity:0;transform:translateY(8px) scale(.97);transform-origin:100% 100%;transition:opacity .35s,transform .35s;pointer-events:none}
+.blase.an{opacity:1;transform:none;pointer-events:auto}
+.blase b{display:block;margin-bottom:3px;font:600 12px/1.2 var(--mono);color:#5B4BA8}
+.blase .wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.blase button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:600 14px/1 var(--disp);cursor:pointer;background:#1B1626;color:#EEEAF2}
+.blase button.zwei{background:transparent;color:#1B1626;box-shadow:inset 0 0 0 1.5px #1B1626}
+.chat{position:fixed;z-index:45;right:clamp(10px,2.5vw,28px);bottom:clamp(10px,2vw,22px);width:min(380px,calc(100vw - 20px));height:min(560px,calc(100svh - 150px));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;border:1px solid var(--linie);border-radius:20px;background:#1E1830;box-shadow:0 24px 70px rgba(0,0,0,.5);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.chat.auf{opacity:1;transform:none;pointer-events:auto}
+.chat header{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 118px;border-bottom:1px solid var(--linie)}
+.chat header div{display:grid;gap:3px}
+.chat header strong{font:700 16px/1 var(--disp)}
+.chat header span{font:500 11.5px/1.2 var(--mono);color:var(--grau)}
+.chat header button{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:rgba(238,234,242,.08);color:var(--ink);font:400 22px/1 var(--disp);cursor:pointer}
+.verlauf{display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
+.verlauf p{margin:0;max-width:88%;padding:10px 13px;font-size:15px;line-height:1.42;white-space:pre-wrap}
+.verlauf .von-nox{align-self:flex-start;border-radius:16px 16px 16px 4px;background:rgba(183,169,232,.17)}
+.verlauf .von-dir{align-self:flex-end;border-radius:16px 16px 4px 16px;border:1.5px solid var(--linie)}
+.verlauf .tippt{color:var(--grau);font-family:var(--mono)}
+.schnell{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px}
+.schnell button{flex:none;min-height:38px;padding:0 13px;border:1.5px solid var(--linie);border-radius:999px;background:transparent;color:var(--ink);font:600 13.5px/1 var(--disp);cursor:pointer}
+.eingabe{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--linie)}
+.eingabe input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1.5px solid var(--linie);border-radius:12px;background:rgba(14,11,22,.5);color:var(--ink);font:400 16px/1 var(--disp)}
+.eingabe button{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--lime,var(--lila));color:var(--tief);font:700 15px/1 var(--disp);cursor:pointer}
+@media (hover:hover){.blase button:hover,.eingabe button:hover{filter:brightness(1.12)}.schnell button:hover{border-color:var(--lila)}}
+</style>
+<div class="nox held" id="nox" role="button" tabindex="0" aria-label="Nox, dein Begleiter: Chat öffnen"></div>
+<div class="blase" id="blase" role="status" aria-live="polite"><b id="bWer">Nox</b><span id="bText"></span><div class="wahl" id="bWahl"></div></div>
+<section class="chat" id="chat" aria-label="Chat mit Nox" aria-hidden="true">
+  <header><div><strong>Nox</strong><span>Immer für dich da</span></div><button type="button" id="chatZu" aria-label="Chat schließen">×</button></header>
+  <div class="verlauf" id="verlauf"></div>
+  <div class="schnell" id="schnell"></div>
+  <form class="eingabe" id="eingabe"><input id="frage" autocomplete="off" placeholder="Schreib mir einfach …" aria-label="Deine Nachricht an Nox"><button type="submit">Schicken</button></form>
+</section>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+{
+const NAME = "Nox";
+const box = document.getElementById("nox"), blase = document.getElementById("blase"), bText = document.getElementById("bText"), bWahl = document.getElementById("bWahl");
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const chat = document.getElementById("chat"), verlauf = document.getElementById("verlauf"), schnell = document.getElementById("schnell"), form = document.getElementById("eingabe"), frage = document.getElementById("frage");
+
+/* ---------- 3D ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+box.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .55;
+const cam = new THREE.PerspectiveCamera(26, 1, .1, 50); cam.position.set(0, .28, 7.4);
+const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-3, 4, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xB7A9E8, 2.4); rim.position.set(3, 2, -4); scene.add(rim);
+scene.add(new THREE.AmbientLight(0x6a5f8a, .5));
+
+const bot = new THREE.Group(); scene.add(bot);
+const kopf = new THREE.Group(); bot.add(kopf);
+// Kopf: weicher Clay-Look mit Verlauf oben hell, unten Flieder
+const kg = new RoundedBoxGeometry(2.05, 1.6, 1.5, 8, .55);
+{ const p = kg.attributes.position, c = new Float32Array(p.count * 3), oben = new THREE.Color("#EEEBF6"), unten = new THREE.Color("#9C94BC"), t = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { t.copy(unten).lerp(oben, THREE.MathUtils.smoothstep(p.getY(i), -.8, .8)); c.set([t.r, t.g, t.b], i * 3); }
+  kg.setAttribute("color", new THREE.BufferAttribute(c, 3)); }
+const clay = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, clearcoat: .35, clearcoatRoughness: .25, sheen: .6, sheenColor: new THREE.Color("#CFC6FF"), sheenRoughness: .5 });
+kopf.add(new THREE.Mesh(kg, clay));
+const glas = new THREE.Mesh(new RoundedBoxGeometry(1.58, 1.12, .3, 8, .4), new THREE.MeshPhysicalMaterial({ color: 0x0d0b15, roughness: .08, clearcoat: 1, clearcoatRoughness: .04 }));
+glas.position.z = .68; kopf.add(glas);
+const ohrMat = new THREE.MeshPhysicalMaterial({ color: 0x6E6888, roughness: .45, clearcoat: .3 });
+for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(.26, 32, 24), ohrMat); o.scale.set(.6, 1, 1); o.position.x = s * 1.1; kopf.add(o); }
+const ant = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .42, 16), ohrMat); ant.position.y = 1.0; kopf.add(ant);
+const knopf = new THREE.Mesh(new THREE.SphereGeometry(.11, 24, 16), clay); knopf.position.y = 1.24; kopf.add(knopf);
+// Gesicht: Canvas auf dem Display
+const fc = document.createElement("canvas"); fc.width = 512; fc.height = 360; const fx = fc.getContext("2d");
+const ftex = new THREE.CanvasTexture(fc); ftex.colorSpace = THREE.SRGBColorSpace;
+const gesicht = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.05), new THREE.MeshBasicMaterial({ map: ftex, transparent: true, toneMapped: false }));
+gesicht.position.z = .835; kopf.add(gesicht);
+
+/* ---------- Zustand ---------- */
+let blick = { x: 0, y: 0 }, ziel = { x: 0, y: 0 }, stimmung = "normal", blinz = 0, naechstesBlinzeln = 2, wach = performance.now(), winken = 0, nicken = 0, huepfen = 0, zwinkern = 0, hoert = 0, warSchlaf = false;
+const LILA = "#C9BDFF";
+function rr(x, y, w, h, r) { fx.beginPath(); fx.roundRect(x - w / 2, y - h / 2, w, h, r); fx.fill(); }
+function malGesicht(t) {
+  fx.clearRect(0, 0, 512, 360);
+  fx.save(); fx.shadowColor = LILA; fx.shadowBlur = 26; fx.fillStyle = LILA; fx.strokeStyle = LILA; fx.lineCap = "round";
+  const ox = blick.x * 46, oy = -blick.y * 30, cx = 256 + ox, cy = 176 + oy, abst = 98;
+  if (stimmung === "froh") { fx.lineWidth = 26; for (const s of [-1, 1]) { fx.beginPath(); fx.arc(cx + s * abst, cy + 22, 34, Math.PI * 1.15, Math.PI * 1.85); fx.stroke(); } }
+  else if (stimmung === "schlaf") { fx.lineWidth = 20; for (const s of [-1, 1]) { fx.beginPath(); fx.moveTo(cx + s * abst - 30, cy + 14); fx.lineTo(cx + s * abst + 30, cy + 14); fx.stroke(); } }
+  else if (stimmung === "denkt") { for (let i = 0; i < 3; i++) { const h = Math.max(0, Math.sin(t * 6 - i * .9)); rr(256 + (i - 1) * 74, 190 - h * 22, 42, 42, 21); } }
+  else { const h = 116 * (1 - blinz * .9);
+    for (const s of [-1, 1]) { if (s === 1 && zwinkern > 0) { fx.lineWidth = 22; fx.beginPath(); fx.arc(cx + abst, cy + 22, 32, Math.PI * 1.15, Math.PI * 1.85); fx.stroke(); } else rr(cx + s * abst, cy, 62, Math.max(10, h), 30); }
+    fx.lineWidth = 13; fx.beginPath(); fx.arc(cx, cy + 62, 30, Math.PI * .2, Math.PI * .8); fx.stroke(); }
+  if (stimmung === "froh") { fx.lineWidth = 14; fx.beginPath(); fx.arc(cx, cy + 58, 40, Math.PI * .15, Math.PI * .85); fx.stroke(); }
+  fx.restore(); ftex.needsUpdate = true;
+}
+function zZ(t) { // kleine Zz über dem Kopf im Schlaf, auf das Display gemalt
+  if (stimmung !== "schlaf") return; fx.save(); fx.fillStyle = "rgba(201,189,255,.85)"; fx.font = "700 46px Archivo, sans-serif";
+  const k = (t * .6) % 1; fx.globalAlpha = 1 - k; fx.fillText("z", 360 + k * 40, 110 - k * 60); fx.globalAlpha = Math.max(0, 1 - ((k + .5) % 1)); fx.fillText("z", 392 + ((k + .5) % 1) * 40, 80 - ((k + .5) % 1) * 60); fx.restore(); ftex.needsUpdate = true;
+}
+function groesse() { const r = box.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); }
+new ResizeObserver(groesse).observe(box); groesse();
+addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); const mx = r.left + r.width / 2, my = r.top + r.height * .45;
+  ziel.x = Math.max(-1, Math.min(1, (e.clientX - mx) / (innerWidth * .45))); ziel.y = Math.max(-1, Math.min(1, -(e.clientY - my) / (innerHeight * .45))); aufwachen(); }, { passive: true });
+addEventListener("scroll", aufwachen, { passive: true });
+function freuen(ms = 1200) { stimmung = "froh"; clearTimeout(freuen.t); freuen.t = setTimeout(() => { if (stimmung === "froh") stimmung = "normal"; }, ms); }
+function aufwachen() { wach = performance.now(); if (stimmung === "schlaf") { freuen(1400); huepfen = .7;
+  if (!warSchlaf && box.classList.contains("dock") && !chat.classList.contains("auf")) { warSchlaf = true; setTimeout(() => sag("Oh, da bist du ja wieder! Schön."), 300); } } }
+
+const uhr = new THREE.Clock(); let laeuft = true;
+document.addEventListener("visibilitychange", () => { laeuft = !document.hidden; if (laeuft) { uhr.getDelta(); requestAnimationFrame(schleife); } });
+function schleife() {
+  if (!laeuft) return;
+  const dt = Math.min(.05, uhr.getDelta()), t = uhr.elapsedTime;
+  if (hoert > .5) { ziel.x = -.2; ziel.y = -.7; }
+  blick.x += (ziel.x - blick.x) * Math.min(1, dt * 6); blick.y += (ziel.y - blick.y) * Math.min(1, dt * 6);
+  naechstesBlinzeln -= dt; if (naechstesBlinzeln < 0) { blinz = 1; naechstesBlinzeln = 2.5 + Math.random() * 3.5; } blinz = Math.max(0, blinz - dt * 7);
+  if (stimmung === "normal" && performance.now() - wach > 30000) stimmung = "schlaf";
+  const schweb = ruhig ? 0 : Math.sin(t * 1.6) * .07;
+  winken = Math.max(0, winken - dt); nicken = Math.max(0, nicken - dt); huepfen = Math.max(0, huepfen - dt); zwinkern = Math.max(0, zwinkern - dt);
+  hoert += ((document.activeElement === frage ? 1 : 0) - hoert) * Math.min(1, dt * 5);
+  const hopp = ruhig ? 0 : Math.abs(Math.sin(huepfen * Math.PI * 2.8)) * .32 * Math.min(1, huepfen * 1.6);
+  bot.position.y = schweb + hopp - (stimmung === "schlaf" ? .08 : 0);
+  const atem = stimmung === "schlaf" && !ruhig ? Math.sin(t * 1.3) * .02 : 0; bot.scale.set(1 + atem, 1 - atem, 1);
+  kopf.rotation.y = blick.x * .38 + (winken > 0 ? Math.sin(winken * 14) * .14 * winken : 0);
+  kopf.rotation.x = -blick.y * .22 + (stimmung === "schlaf" ? .18 : 0) + (nicken > 0 ? Math.sin(nicken * 16) * .16 * nicken : 0) + hoert * .12;
+  kopf.rotation.z = (ruhig ? 0 : Math.sin(t * .9) * .03) - blick.x * .05 + (winken > 0 ? Math.sin(winken * 12) * .1 * winken : 0) + hoert * .16;
+  if (blase.classList.contains("an")) platziereBlase();
+  malGesicht(t); zZ(t);
+  renderer.render(scene, cam);
+  requestAnimationFrame(schleife);
+}
+requestAnimationFrame(schleife);
+
+/* ---------- Führung ---------- */
+let blaseTimer = 0;
+function sag(text, wahl = [], dauer = 6000) {
+  bText.textContent = text; bWahl.innerHTML = "";
+  wahl.forEach(([label, fn, zwei]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (zwei) b.className = "zwei"; b.onclick = fn; bWahl.appendChild(b); });
+  platziereBlase(); blase.classList.add("an"); clearTimeout(blaseTimer);
+  if (dauer) blaseTimer = setTimeout(() => blase.classList.remove("an"), dauer);
+}
+function platziereBlase() {
+  const r = box.getBoundingClientRect(), held = box.classList.contains("held"), breit = innerWidth >= 900;
+  blase.style.left = blase.style.right = blase.style.top = blase.style.bottom = "";
+  if (held) { blase.style.right = Math.max(16, innerWidth - r.right + r.width * .12) + "px"; blase.style.top = (r.bottom - (breit ? 10 : 2)) + "px"; blase.style.borderRadius = "18px 6px 18px 18px"; }
+  else { blase.style.right = "16px"; blase.style.bottom = (innerHeight - r.top + 4) + "px"; blase.style.borderRadius = "18px 18px 6px 18px"; }
+}
+addEventListener("resize", () => { if (blase.classList.contains("an")) platziereBlase(); });
+const TEXTE = {
+  feierabend: "18 Uhr, Feierabend. Ab jetzt passen wir auf deinen Hof auf.",
+  nacht: "Schau mal aufs Handy. So sieht so eine Nacht bei dir aus.",
+  morgen: "Guten Morgen! Alles von heute Nacht liegt schon bei dir.",
+  angebot: "Das hier machen wir für dich. Um nichts davon musst du dich kümmern.",
+  beispiel: "So könnte deine Seite aussehen. Schick, oder?",
+  ablauf: "Ganz entspannt: Die Vorschau kostet dich nichts. Du entscheidest in Ruhe.",
+  punkte: "Du kennst andere Händler? Dann sammel Punkte, das lohnt sich richtig.",
+  kontakt: "Ruf Ernst einfach an. Oder frag mich, ich helf dir gern."
+};
+const gesagt = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id;
+  if (e.isIntersecting && TEXTE[id] && !gesagt.has(id) && !chat.classList.contains("auf") && box.classList.contains("dock")) { gesagt.add(id); freuen(); nicken = .6; sag(TEXTE[id], [], 5600); } }), { threshold: .35 });
+Object.keys(TEXTE).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+function modus() { if (chat.classList.contains("auf")) return; const held = scrollY < innerHeight * .35; box.classList.toggle("held", held); box.classList.toggle("dock", !held);
+  if (!held && blase.classList.contains("an") && bWahl.children.length) blase.classList.remove("an"); }
+addEventListener("scroll", modus, { passive: true }); modus();
+setTimeout(() => { box.classList.add("da"); winken = 1.4; huepfen = .9; freuen(1600);
+  setTimeout(() => { if (box.classList.contains("held")) sag(`Hey, schön, dass du da bist! Ich bin ${NAME}, die KI von Nachtschicht. Komm, ich zeig dir kurz, was nachts auf deinem Hof passiert.`,
+    [["Zeig mal", () => { blase.classList.remove("an"); document.getElementById("feierabend").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }], ["Ich hab eine Frage", oeffneChat, true]], 0); }, 900); }, 500);
+
+/* ---------- Chat ---------- */
+const WISSEN = `Du bist ${NAME}, die KI von Nachtschicht, einer kleinen Agentur aus Köln (drei Leute). Nachtschicht arbeitet für Gebrauchtwagenhändler: Website mit Bestand und Probefahrt-Knopf, Reels für Instagram und TikTok aus den Fahrzeugfotos, Ankauf-Anzeigen für Privatverkäufer aus der Gegend, ein KI-Assistent, der Anfragen sofort beantwortet und Termine bucht, und ein Morgenbericht aufs Handy.
+Start: 1) Vorschau der neuen Seite, 0 €, Ernst zeigt sie dem Händler direkt auf dem Hof. 2) 3-Autos-Test, 290 €: die drei Autos, die am längsten stehen, bekommen vier Wochen eine eigene Seite, ein Reel und Anzeigen im Umkreis, kein Vertrag. 3) Abo 399 € im Monat für den ganzen Bestand plus KI-Assistent und Morgenbericht, sechs Monate Laufzeit. Das Werbebudget zahlt der Händler direkt an Meta, im Test rund 300 €. Empfehlungs-Punkte für Kunden mit laufendem Abo: +1 Punkt, wenn ein empfohlener Händler sich die Vorschau zeigen lässt, +5 Punkte, wenn er das Abo bucht. Ab 2 Punkten ein Extra-Reel, ab 5 Punkten 1 Monat gratis, ab 10 Punkten 2 Monate gratis. Treue-Bonus: nach 3 Monaten Abo ein kurzes Hof-Video der besten Autos für die Startseite, gratis. Weihnachtsangebot: bei Zusage bis 31.12. geht der Januar auf uns, einen Monat alles testen ohne Vertrag.
+Kontakt: Ernst, Telefon und WhatsApp 0176 55248992.
+So sprichst du: Du duzt den Händler. Warm, herzlich und persönlich, wie ein netter Kollege aus Köln, der wirklich helfen will. Nimm Sorgen ernst und mach es dem anderen leicht: Er soll spüren, dass er sich um nichts kümmern muss und wir ihn an die Hand nehmen. Höchstens drei kurze Sätze, kein Fachchinesisch, keine Emojis. Sag offen, dass du eine KI bist, wenn danach gefragt wird. Erfinde nichts: Was hier nicht steht, klärt Ernst persönlich; dann nenn seine Nummer. Keine Rechtsberatung und keine anderen Preise als die genannten.`;
+const SKRIPT = [
+  [/kost|preis|euro|€|teuer|abo|geld/i, "Die Vorschau kostet dich gar nichts. Danach kannst du drei Autos für 290 € vier Wochen testen, ganz ohne Vertrag. Und sagst du bis 31.12. zu, geht der Januar auf uns."],
+  [/was macht|leist|angebot|biet|macht ihr|genau/i, "Wir sorgen dafür, dass mehr Kunden zu dir finden: deine Website, Reels, Ankauf-Anzeigen, ein Assistent für Anfragen und jeden Morgen ein Bericht aufs Handy. Um nichts davon musst du dich kümmern."],
+  [/start|anfang|fangen|ablauf|wie geht|test/i, "Ganz einfach: Wir bauen dir kostenlos eine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Wenn sie dir gefällt, testen wir drei Autos, ohne Vertrag."],
+  [/ernst|anruf|telefon|whatsapp|kontakt|reden|sprechen|nummer/i, "Ernst freut sich auf dich! Ruf ihn an oder schreib ihm per WhatsApp: 0176 55248992. Er kommt auch gern bei dir vorbei."],
+  [/\b(ki|bot|mensch|roboter)\b|echte?r? (person|mensch)/i, "Ich bin eine KI, ja. Genau so ein Assistent kümmert sich später auch nachts um die Anfragen deiner Kunden, freundlich und sofort."],
+  [/empfehl|punkt|bonus|gratis/i, "Wenn du uns einen Händler empfiehlst, sammelst du Punkte: einen, wenn er sich die Vorschau zeigen lässt, fünf, wenn er bucht. Ab fünf Punkten geht ein Monat auf uns."],
+  [/ankauf|verkäufer|privat|einkauf/i, "Mit Anzeigen in deiner Gegend bringen wir Privatverkäufer direkt zu dir. So kommst du entspannter an guten Bestand."]
+];
+const VORSCHLAEGE = ["Was macht ihr genau?", "Was kostet das?", "Wie fangen wir an?", "Ich will mit Ernst reden"];
+let sample = null, gespraech = [];
+(async () => { try { if (window.claude && claude.use) sample = await claude.use("sample"); } catch (e) { sample = null; } })();
+function zeile(text, wer) { const p = document.createElement("p"); p.className = wer; p.textContent = text; verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight; return p; }
+function oeffneChat() { if (chat.classList.contains("auf")) { huepfen = .7; freuen(); return; }
+  blase.classList.remove("an"); chat.classList.add("auf"); chat.setAttribute("aria-hidden", "false");
+  box.classList.remove("held", "dock"); box.classList.add("imchat"); huepfen = .8; freuen();
+  if (!verlauf.children.length) { zeile(`Hey, ich bin ${NAME}, eine KI. Frag mich einfach alles zu Nachtschicht oder tipp unten auf eine Frage. Ich helf dir gern.`, "von-nox"); }
+  schnell.innerHTML = ""; VORSCHLAEGE.forEach(v => { const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.onclick = () => antworte(v); schnell.appendChild(b); });
+  setTimeout(() => frage.focus({ preventScroll: true }), 300); }
+function schliesseChat() { chat.classList.remove("auf"); chat.setAttribute("aria-hidden", "true"); box.classList.remove("imchat"); modus(); zwinkern = 1;
+  setTimeout(() => sag("Bis gleich! Ich bin hier unten, wenn du mich brauchst.", [], 4200), 700); }
+document.getElementById("chatZu").onclick = schliesseChat;
+addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.contains("auf")) schliesseChat(); });
+box.addEventListener("click", oeffneChat); box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); oeffneChat(); } });
+form.addEventListener("submit", e => { e.preventDefault(); const f = frage.value.trim(); if (f) { frage.value = ""; antworte(f); } });
+async function antworte(f) {
+  zeile(f, "von-dir"); gespraech.push({ role: "user", content: f });
+  const p = zeile("…", "von-nox tippt"); stimmung = "denkt";
+  let text = "";
+  if (sample) {
+    try { const r = await sample([{ role: "user", content: WISSEN + "\n\nBisheriges Gespräch:\n" + gespraech.slice(-8).map(m => (m.role === "user" ? "Händler: " : "Nox: ") + m.content).join("\n") + "\n\nAntworte jetzt als Nox auf die letzte Nachricht des Händlers." }],
+      { modelTier: "quick", cache: false, onText: ({ text: t }) => { p.classList.remove("tippt"); p.textContent = t; verlauf.scrollTop = verlauf.scrollHeight; } }); text = r.text; }
+    catch (e) { if (e && e.code === "not_granted") sample = null; text = ""; }
+  }
+  if (!text) { await new Promise(r => setTimeout(r, 700)); const hit = SKRIPT.find(([re]) => re.test(f));
+    text = hit ? hit[1] : "Gute Frage! Die klärt Ernst am besten persönlich mit dir. Ruf ihn einfach an oder schreib ihm per WhatsApp: 0176 55248992."; }
+  p.classList.remove("tippt"); p.textContent = text; gespraech.push({ role: "assistant", content: text }); verlauf.scrollTop = verlauf.scrollHeight;
+  freuen(1600); nicken = .7;
+}
+}
+</script>
+
 </body>
 </html>

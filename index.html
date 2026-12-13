@@ -579,7 +579,9 @@ NS.demos.forEach(d => { const p = neu("p"); p.appendChild(document.createTextNod
 @media (max-width:899px){.nox.held{--nx-s:150px;--nx-r:3vw;--nx-t:calc(var(--nav) + 10px)}}
 .blase{position:fixed;z-index:41;max-width:min(300px,calc(100vw - 32px));padding:13px 16px 14px;border-radius:18px 18px 6px 18px;background:#EEEAF2;color:#1B1626;font:500 15.5px/1.4 var(--disp);box-shadow:0 14px 40px rgba(10,6,20,.35);opacity:0;transform:translateY(8px) scale(.97);transform-origin:100% 100%;transition:opacity .35s,transform .35s;pointer-events:none}
 .blase.an{opacity:1;transform:none;pointer-events:auto}
-.blase b{display:block;margin-bottom:3px;font:600 12px/1.2 var(--mono);color:#5B4BA8}
+.blase b{display:block;margin-bottom:3px;padding-right:26px;font:600 12px/1.2 var(--mono);color:#5B4BA8}
+.blase .zu{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;background:transparent;color:#5B4BA8;font:400 20px/1 var(--disp)}
+.blase .zu:hover{background:rgba(27,22,38,.08)}
 .blase .wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .blase button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:600 14px/1 var(--disp);cursor:pointer;background:#1B1626;color:#EEEAF2}
 .blase button.zwei{background:transparent;color:#1B1626;box-shadow:inset 0 0 0 1.5px #1B1626}
@@ -603,7 +605,7 @@ NS.demos.forEach(d => { const p = neu("p"); p.appendChild(document.createTextNod
 @media (hover:hover){.blase button:hover,.eingabe button:hover{filter:brightness(1.12)}.schnell button:hover{border-color:var(--lila)}}
 </style>
 <div class="nox held" id="nox" role="button" tabindex="0" aria-label="Nox, dein Begleiter: Chat öffnen"></div>
-<div class="blase" id="blase" role="status" aria-live="polite"><b id="bWer">Nox</b><span id="bText"></span><div class="wahl" id="bWahl"></div></div>
+<div class="blase" id="blase" role="status" aria-live="polite"><button type="button" class="zu" id="bZu" aria-label="Sprechblase schließen">×</button><b id="bWer">Nox</b><span id="bText"></span><div class="wahl" id="bWahl"></div></div>
 <section class="chat" id="chat" aria-label="Chat mit Nox" aria-hidden="true">
   <header><div><strong>Nox</strong><span>Immer für dich da</span></div><button type="button" id="chatZu" aria-label="Chat schließen">×</button></header>
   <div class="verlauf" id="verlauf"></div>
@@ -656,7 +658,7 @@ const gesicht = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.05), new THREE.Mes
 gesicht.position.z = .835; kopf.add(gesicht);
 
 /* ---------- Zustand ---------- */
-let blick = { x: 0, y: 0 }, ziel = { x: 0, y: 0 }, stimmung = "normal", blinz = 0, naechstesBlinzeln = 2, wach = performance.now(), winken = 0, nicken = 0, huepfen = 0, zwinkern = 0, hoert = 0, warSchlaf = false;
+let blick = { x: 0, y: 0 }, ziel = { x: 0, y: 0 }, stimmung = "normal", blinz = 0, naechstesBlinzeln = 2, wach = performance.now(), winken = 0, spricht = 0, nicken = 0, huepfen = 0, zwinkern = 0, hoert = 0, warSchlaf = false;
 const LILA = "#C9BDFF";
 function rr(x, y, w, h, r) { fx.beginPath(); fx.roundRect(x - w / 2, y - h / 2, w, h, r); fx.fill(); }
 function malGesicht(t) {
@@ -668,8 +670,9 @@ function malGesicht(t) {
   else if (stimmung === "denkt") { for (let i = 0; i < 3; i++) { const h = Math.max(0, Math.sin(t * 6 - i * .9)); rr(256 + (i - 1) * 74, 190 - h * 22, 42, 42, 21); } }
   else { const h = 116 * (1 - blinz * .9);
     for (const s of [-1, 1]) { if (s === 1 && zwinkern > 0) { fx.lineWidth = 22; fx.beginPath(); fx.arc(cx + abst, cy + 22, 32, Math.PI * 1.15, Math.PI * 1.85); fx.stroke(); } else rr(cx + s * abst, cy, 62, Math.max(10, h), 30); }
-    fx.lineWidth = 13; fx.beginPath(); fx.arc(cx, cy + 62, 30, Math.PI * .2, Math.PI * .8); fx.stroke(); }
-  if (stimmung === "froh") { fx.lineWidth = 14; fx.beginPath(); fx.arc(cx, cy + 58, 40, Math.PI * .15, Math.PI * .85); fx.stroke(); }
+    if (spricht > 0) rr(cx, cy + 74, 46, 12 + Math.abs(Math.sin(t * 15)) * 26, 14);
+    else { fx.lineWidth = 13; fx.beginPath(); fx.arc(cx, cy + 62, 30, Math.PI * .2, Math.PI * .8); fx.stroke(); } }
+  if (stimmung === "froh" && spricht <= 0) { fx.lineWidth = 14; fx.beginPath(); fx.arc(cx, cy + 58, 40, Math.PI * .15, Math.PI * .85); fx.stroke(); }
   fx.restore(); ftex.needsUpdate = true;
 }
 function zZ(t) { // kleine Zz über dem Kopf im Schlaf, auf das Display gemalt
@@ -678,7 +681,8 @@ function zZ(t) { // kleine Zz über dem Kopf im Schlaf, auf das Display gemalt
 }
 function groesse() { const r = box.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); }
 new ResizeObserver(groesse).observe(box); groesse();
-addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); const mx = r.left + r.width / 2, my = r.top + r.height * .45;
+let mausZeit = 0;
+addEventListener("pointermove", e => { mausZeit = performance.now(); const r = box.getBoundingClientRect(); const mx = r.left + r.width / 2, my = r.top + r.height * .45;
   ziel.x = Math.max(-1, Math.min(1, (e.clientX - mx) / (innerWidth * .45))); ziel.y = Math.max(-1, Math.min(1, -(e.clientY - my) / (innerHeight * .45))); aufwachen(); }, { passive: true });
 addEventListener("scroll", aufwachen, { passive: true });
 function freuen(ms = 1200) { stimmung = "froh"; clearTimeout(freuen.t); freuen.t = setTimeout(() => { if (stimmung === "froh") stimmung = "normal"; }, ms); }
@@ -691,11 +695,12 @@ function schleife() {
   if (!laeuft) return;
   const dt = Math.min(.05, uhr.getDelta()), t = uhr.elapsedTime;
   if (hoert > .5) { ziel.x = -.2; ziel.y = -.7; }
+  else if (spricht > 0 && performance.now() - mausZeit > 1200) { ziel.x = -.55; ziel.y = .1; }
   blick.x += (ziel.x - blick.x) * Math.min(1, dt * 6); blick.y += (ziel.y - blick.y) * Math.min(1, dt * 6);
   naechstesBlinzeln -= dt; if (naechstesBlinzeln < 0) { blinz = 1; naechstesBlinzeln = 2.5 + Math.random() * 3.5; } blinz = Math.max(0, blinz - dt * 7);
   if (stimmung === "normal" && performance.now() - wach > 30000) stimmung = "schlaf";
   const schweb = ruhig ? 0 : Math.sin(t * 1.6) * .07;
-  winken = Math.max(0, winken - dt); nicken = Math.max(0, nicken - dt); huepfen = Math.max(0, huepfen - dt); zwinkern = Math.max(0, zwinkern - dt);
+  winken = Math.max(0, winken - dt); spricht = Math.max(0, spricht - dt); nicken = Math.max(0, nicken - dt); huepfen = Math.max(0, huepfen - dt); zwinkern = Math.max(0, zwinkern - dt);
   hoert += ((document.activeElement === frage ? 1 : 0) - hoert) * Math.min(1, dt * 5);
   const hopp = ruhig ? 0 : Math.abs(Math.sin(huepfen * Math.PI * 2.8)) * .32 * Math.min(1, huepfen * 1.6);
   bot.position.y = schweb + hopp - (stimmung === "schlaf" ? .08 : 0);
@@ -711,11 +716,16 @@ function schleife() {
 requestAnimationFrame(schleife);
 
 /* ---------- Führung ---------- */
-let blaseTimer = 0;
-function sag(text, wahl = [], dauer = 6000) {
-  bText.textContent = text; bWahl.innerHTML = "";
+let blaseTimer = 0, tipper = 0;
+function sag(text, wahl = [], dauer) {
+  bWahl.innerHTML = "";
   wahl.forEach(([label, fn, zwei]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (zwei) b.className = "zwei"; b.onclick = fn; bWahl.appendChild(b); });
-  platziereBlase(); blase.classList.add("an"); clearTimeout(blaseTimer);
+  clearInterval(tipper); clearTimeout(blaseTimer);
+  if (ruhig) bText.textContent = text;
+  else { let i = 0; bText.textContent = ""; tipper = setInterval(() => { i = Math.min(text.length, i + 2); bText.textContent = text.slice(0, i); if (i >= text.length) clearInterval(tipper); }, 22); }
+  spricht = text.length * .011 + .3; nicken = .5;
+  platziereBlase(); blase.classList.add("an");
+  if (dauer === undefined) dauer = 7000 + text.length * 45;
   if (dauer) blaseTimer = setTimeout(() => blase.classList.remove("an"), dauer);
 }
 function platziereBlase() {
@@ -725,22 +735,55 @@ function platziereBlase() {
   else { blase.style.right = "16px"; blase.style.bottom = (innerHeight - r.top + 4) + "px"; blase.style.borderRadius = "18px 18px 6px 18px"; }
 }
 addEventListener("resize", () => { if (blase.classList.contains("an")) platziereBlase(); });
-const TEXTE = {
-  feierabend: "18 Uhr, Feierabend. Ab jetzt passen wir auf deinen Hof auf.",
-  nacht: "Schau mal aufs Handy. So sieht so eine Nacht bei dir aus.",
-  morgen: "Guten Morgen! Alles von heute Nacht liegt schon bei dir.",
-  angebot: "Das hier machen wir für dich. Um nichts davon musst du dich kümmern.",
-  beispiel: "So könnte deine Seite aussehen. Schick, oder?",
-  ablauf: "Ganz entspannt: Die Vorschau kostet dich nichts. Du entscheidest in Ruhe.",
-  punkte: "Du kennst andere Händler? Dann sammel Punkte, das lohnt sich richtig.",
-  kontakt: "Ruf Ernst einfach an. Oder frag mich, ich helf dir gern."
-};
-const gesagt = new Set();
-const io = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id;
-  if (e.isIntersecting && TEXTE[id] && !gesagt.has(id) && !chat.classList.contains("auf") && box.classList.contains("dock")) { gesagt.add(id); freuen(); nicken = .6; sag(TEXTE[id], [], 5600); } }), { threshold: .35 });
-Object.keys(TEXTE).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+const ERKLAER = [
+  ["#feierabend", "Hier siehst du, was Stehzeit kostet: Jeder Tag, den ein Auto auf dem Hof steht, kostet dich grob 25 €. Und im Schnitt steht ein Gebrauchter 56 Tage. Genau da setzen wir an."],
+  ["#morgen", "Das ist dein Morgenbericht. Jeden Morgen siehst du auf einen Blick, wie viele Anfragen kamen, welche Termine stehen und wen du zurückrufen solltest. Kaffee in der Hand, alles im Griff."],
+  ["#angebot .kopf", "Hier sind unsere fünf Bausteine. Scroll langsam weiter, ich erklär dir kurz, was jeder für dich macht."],
+  ["#angebot .leistungen li:nth-child(1)", "Die Website: Dein ganzer Bestand online, schnell und so gebaut, dass Google sie findet. Wir pflegen sie, du musst nichts anfassen."],
+  ["#angebot .leistungen li:nth-child(2)", "Die Reels: Kurze Videos deiner Autos für Instagram und TikTok. So erreichst du Leute, die gerade gar nicht suchen, aber kaufen würden."],
+  ["#angebot .leistungen li:nth-child(3)", "Der Ankauf: Wir schalten Anzeigen in deiner Umgebung, damit Privatverkäufer zuerst bei dir landen und nicht bei den großen Ankaufportalen."],
+  ["#angebot .leistungen li:nth-child(4)", "Der KI-Assistent: Er beantwortet Fragen rund um die Uhr, bucht Probefahrten und sagt offen, dass er eine KI ist. So wie ich gerade."],
+  ["#angebot .leistungen li:nth-child(5)", "Der Morgenbericht: Eine kurze Zusammenfassung jeden Morgen aufs Handy. Du weißt, was läuft, ohne irgendwo reinschauen zu müssen."],
+  ["#beispiel", "So könnte deine eigene Seite aussehen. Die Autos kommen aus deinen eigenen Daten, wir kopieren nichts von Portalen. Du musst nur Ja sagen."],
+  ["#ablauf .kopf", "Jetzt wird's konkret: So starten wir zusammen. Kein Risiko, du entscheidest bei jedem Schritt selbst."],
+  ["#ablauf .schritte li:nth-child(1)", "Schritt eins kostet dich nichts: Wir bauen deine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir nicht, war's das. Ganz ohne Haken."],
+  ["#ablauf .schritte li:nth-child(2)", "Schritt zwei ist der 3-Autos-Test für 290 €: Deine drei Langsteher bekommen vier Wochen volle Aufmerksamkeit. Am Ende siehst du schwarz auf weiß, was es gebracht hat."],
+  ["#ablauf .schritte li:nth-child(3)", "Und wenn's dich überzeugt: das Abo für 399 € im Monat, für deinen ganzen Bestand. Dann kümmern wir uns um alles, und du kannst dich aufs Verkaufen konzentrieren."],
+  ["#punkte .kopf", "Du kennst andere Händler? Für jede Empfehlung bekommst du Punkte, und die tauschst du gegen Extras oder Gratismonate."],
+  ["#punkte .wege", "So sammelst du: Einen Punkt, wenn sich ein Händler seine Vorschau zeigen lässt. Fünf Punkte, wenn er das Abo bucht."],
+  ["#punkte .treue", "Und als Dankeschön: Bist du drei Monate dabei, drehen wir dir ein Video deiner besten Autos für die Startseite. Gratis."],
+  ["#punkte .leiter", "Ab 2 Punkten gibt's ein Extra-Reel, ab 5 einen Monat gratis, ab 10 sogar zwei. Zwei Empfehlungen, die buchen, und du zahlst zwei Monate nichts."],
+  ["#kontakt", "Hier erreichst du Ernst direkt, per Anruf oder WhatsApp. Er zeigt dir deine Vorschau und beantwortet alles in Ruhe. Oder frag mich, ich helf dir gern."]
+];
+const NACHT = { "18:00": "Jetzt geht's los: Dein Laden ist zu, aber wir arbeiten weiter. Scroll langsam, dann erlebst du die ganze Nacht auf dem Handy rechts.",
+  "18:30": "Das ist deine Website. Leute aus Köln finden darüber deine Autos bei Google, mit Preis und Knopf für die Probefahrt. Kunden kommen also auch, wenn du schläfst.",
+  "19:15": "Aus deinen ganz normalen Fahrzeugfotos machen wir kurze Videos für Instagram und TikTok. Du musst nichts filmen, nur kurz Daumen hoch geben.",
+  "20:45": "Das ist der Ankauf: Privatleute aus deiner Gegend, die ihr Auto loswerden wollen, melden sich direkt bei dir. So kommst du an guten Bestand, ohne zu suchen.",
+  "22:41": "Hier antwortet der KI-Assistent einem Kunden, sofort und freundlich, und trägt die Probefahrt direkt ein. Keiner wartet bis morgen und springt ab.",
+  "23:05": "Auch auf WhatsApp ist jemand da. Was er nicht sicher weiß, wie eine Finanzierung, gibt er an dich weiter und plant den Rückruf. Du behältst die Kontrolle.",
+  "01:00": "Nachts ist es ruhig, und das ist völlig okay. Wichtig ist nur: Keine Anfrage geht verloren.",
+  "07:12": "Morgens um sieben fragt schon jemand nach Inzahlungnahme. Bevor du da bist, ist die Antwort raus und alles liegt für dich bereit." };
+let leise = false, weggeklickt = 0, aktuell = null, kandidat = null, kTimer = 0;
+const darf = () => !leise && box.classList.contains("dock") && !chat.classList.contains("auf");
+function erklaere(key, text) { if (key === aktuell || !darf()) return; aktuell = key; freuen(1400); sag(text); }
+const ziele = new Map();
+const sichtbar = new Set();
+const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target));
+  let best = null, d = 1e9; sichtbar.forEach(el => { const r = el.getBoundingClientRect(), m = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (m < d) { d = m; best = el; } });
+  if (!best) return; const key = ziele.get(best);
+  kandidat = key; clearTimeout(kTimer); kTimer = setTimeout(() => { if (kandidat === key) erklaere(key, ERKLAER.find(x => x[0] === key)[1]); }, 450); },
+  { rootMargin: "-40% 0px -40% 0px" });
+ERKLAER.forEach(([sel]) => { const el = document.querySelector(sel); if (el) { ziele.set(el, sel); io.observe(el); } });
+// In der Nacht-Szene: Nox kommentiert jeden Schritt auf dem Handy
+const eZeitEl = document.getElementById("eZeit"), nachtEl = document.getElementById("nacht");
+if (eZeitEl && nachtEl) new MutationObserver(() => { const r = nachtEl.getBoundingClientRect(); if (r.top > innerHeight * .5 || r.bottom < innerHeight * .5) return;
+  const z = eZeitEl.textContent.slice(0, 5); if (NACHT[z]) { clearTimeout(kTimer); kandidat = "nacht" + z; kTimer = setTimeout(() => { if (kandidat === "nacht" + z) erklaere(kandidat, NACHT[z]); }, 350); } })
+  .observe(eZeitEl, { childList: true, characterData: true, subtree: true });
+document.getElementById("bZu").onclick = () => { blase.classList.remove("an"); clearInterval(tipper); spricht = 0;
+  if (box.classList.contains("dock") && ++weggeklickt >= 3 && !leise) { leise = true; zwinkern = 1; setTimeout(() => sag("Alles klar, ich bin still. Tipp mich einfach an, wenn du mich brauchst.", [], 5000), 400); } };
 function modus() { if (chat.classList.contains("auf")) return; const held = scrollY < innerHeight * .35; box.classList.toggle("held", held); box.classList.toggle("dock", !held);
-  if (!held && blase.classList.contains("an") && bWahl.children.length) blase.classList.remove("an"); }
+  if (!held && blase.classList.contains("an") && bWahl.children.length) blase.classList.remove("an");
+  if (held) aktuell = null; }
 addEventListener("scroll", modus, { passive: true }); modus();
 setTimeout(() => { box.classList.add("da"); winken = 1.4; huepfen = .9; freuen(1600);
   setTimeout(() => { if (box.classList.contains("held")) sag(`Hey, schön, dass du da bist! Ich bin ${NAME}, die KI von Nachtschicht. Komm, ich zeig dir kurz, was nachts auf deinem Hof passiert.`,

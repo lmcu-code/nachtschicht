@@ -311,7 +311,7 @@ h1,h2,h3{text-wrap:balance}
     <ol class="schritte">
       <li><div><h3>Vorschau · 0 €</h3><p>Wir bauen eine Vorschau deiner neuen Seite. <span class="ap">Ernst</span> zeigt sie dir direkt bei dir auf dem Hof.</p></div></li>
       <li><div><h3>Erster Monat · 0 €</h3><p>Wir legen los: Website, Reels, Ankauf-Anzeigen, KI-Assistent und Morgenbericht, einen Monat lang komplett kostenlos und ohne Vertrag. Am Ende siehst du Anfragen und Probefahrten auf einem Blatt.</p></div></li>
-      <li><div><h3>Danach · 399 € im Monat</h3><p>Wenn es dich überzeugt, geht es ganz normal weiter, für deinen ganzen Bestand. Laufzeit sechs Monate.</p></div></li>
+      <li><div><h3>Danach · 399 € im Monat</h3><p>Wenn es dich überzeugt, geht es ganz normal weiter, für deinen ganzen Bestand. Einmalig kommen 449 € für die Einrichtung dazu. Laufzeit sechs Monate.</p></div></li>
     </ol>
     <p class="hinweis-klein">Das Werbebudget zahlst du direkt an Meta über dein eigenes Werbekonto, im ersten Monat rund 300 €. Für Empfehlungen gibt es Punkte, <a class="link" href="#punkte">mehr dazu unten</a>.</p>
   </div>
@@ -725,7 +725,7 @@ const ERKLAER = [
   ["#ablauf", "So starten wir: erst eine kostenlose Vorschau, dann einen Monat alles komplett kostenlos testen, und erst danach geht es ganz normal weiter. Du entscheidest in Ruhe."],
   ["#ablauf .schritte li:nth-child(1)", "Schritt eins kostet dich nichts: Wir bauen deine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir nicht, war's das."],
   ["#ablauf .schritte li:nth-child(2)", "Schritt zwei: Der erste Monat geht komplett auf uns. Website, Reels, Ankauf-Anzeigen, KI-Assistent und Morgenbericht laufen, und am Ende siehst du schwarz auf weiß, was es gebracht hat."],
-  ["#ablauf .schritte li:nth-child(3)", "Und wenn's dich überzeugt, geht's danach ganz normal weiter: 399 € im Monat für deinen ganzen Bestand. Dann kümmern wir uns um alles, und du verkaufst."],
+  ["#ablauf .schritte li:nth-child(3)", "Und wenn's dich überzeugt, geht's danach ganz normal weiter: einmalig 449 € für die Einrichtung und dann 399 € im Monat für deinen ganzen Bestand. Dann kümmern wir uns um alles, und du verkaufst."],
   ["#punkte", "Hier geht's um Empfehlungen: Für jeden Händler, den du uns empfiehlst, bekommst du Punkte und tauschst sie gegen Extras oder Gratismonate."],
   ["#punkte .leiter", "Ab 2 Punkten gibt's ein Extra-Reel, ab 5 einen Monat gratis, ab 10 sogar zwei. Zwei Empfehlungen, die buchen, und du zahlst zwei Monate nichts."],
   ["#kontakt", "Hier erreichst du Ernst direkt, per Anruf oder WhatsApp. Er zeigt dir deine Vorschau und beantwortet alles in Ruhe."]
@@ -752,7 +752,7 @@ function woBinIch() {
 const THEMEN = ["Was sehe ich hier?", "Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"];
 const SKRIPT = [
   [/was sehe ich|erklär|was ist das|hier/i, () => [woBinIch(), { chips: ["Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"] }]],
-  [/kost|preis|euro|€|teuer|abo|geld|zahl/i, () => ["Der erste Monat ist komplett kostenlos, ohne Vertrag. Danach geht's ganz normal weiter mit 399 € im Monat für deinen ganzen Bestand. Dazu kommt nur das Werbebudget, das du direkt an Meta zahlst.", { chips: ["Wie fangen wir an?", "Was macht ihr genau?", "Mit Ernst reden"] }]],
+  [/kost|preis|euro|€|teuer|abo|geld|zahl/i, () => ["Der erste Monat ist komplett kostenlos, ohne Vertrag. Bleibst du danach, geht's ganz normal weiter: einmalig 449 € für die Einrichtung und 399 € im Monat für deinen ganzen Bestand. Dazu kommt nur das Werbebudget, das du direkt an Meta zahlst.", { chips: ["Wie fangen wir an?", "Was macht ihr genau?", "Mit Ernst reden"] }]],
   [/was macht|leist|angebot|biet|macht ihr|genau/i, () => ["Wir sorgen dafür, dass mehr Kunden zu dir finden: deine Website, Reels, Ankauf-Anzeigen, ein KI-Assistent für Anfragen und jeden Morgen ein Bericht aufs Handy. Um nichts davon musst du dich kümmern.", { chips: ["Was kostet das?", "Wie fangen wir an?"] }]],
   [/start|anfang|fangen|ablauf|wie geht|test/i, () => ["Ganz einfach: Wir bauen dir kostenlos eine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir, legen wir los, und der erste Monat geht komplett auf uns.", { links: true }, { chips: ["Was kostet das?", "Was sehe ich hier?"] }]],
   [/ernst|anruf|telefon|whatsapp|kontakt|reden|sprechen|nummer|rückruf/i, () => ["Ernst freut sich auf dich! Ruf ihn an oder schreib ihm per WhatsApp: " + TEL + ". Er kommt auch gern bei dir vorbei.", { links: true }]],
@@ -760,7 +760,7 @@ const SKRIPT = [
   [/\b(ki|bot|mensch|roboter)\b|echte?r? (person|mensch)/i, () => ["Ich bin eine KI, ja. Genau so ein Assistent kümmert sich später auch nachts um die Anfragen deiner Kunden, freundlich und sofort.", { chips: ["Was macht ihr genau?", "Was kostet das?"] }]],
   [/ankauf|verkäufer|privat|einkauf/i, () => ["Mit Anzeigen in deiner Gegend bringen wir Privatverkäufer direkt zu dir. So kommst du entspannter an guten Bestand.", { chips: ["Was kostet das?", "Mit Ernst reden"] }]]
 ];
-const WISSEN = `Du bist ${NAME}, die KI von Nachtschicht, einer kleinen Agentur aus Köln (drei Leute) für Gebrauchtwagenhändler: Website mit Bestand und Probefahrt-Knopf, Reels aus den Fahrzeugfotos, Ankauf-Anzeigen für Privatverkäufer aus der Gegend, ein KI-Assistent für Anfragen und Termine, ein Morgenbericht aufs Handy. Start: Vorschau 0 € (Ernst zeigt sie auf dem Hof), danach ist der erste Monat komplett kostenlos und ohne Vertrag, danach ganz normal 399 € im Monat für den ganzen Bestand, sechs Monate Laufzeit. Werbebudget zahlt der Händler direkt an Meta. Empfehlungs-Punkte: +1 wenn ein empfohlener Händler die Vorschau sieht, +5 wenn er bucht; ab 2 ein Extra-Reel, ab 5 ein Monat gratis, ab 10 zwei Monate. Nach 3 Monaten Abo gibt's gratis ein Hof-Video. Kontakt: Ernst, ${TEL} (Anruf/WhatsApp).
+const WISSEN = `Du bist ${NAME}, die KI von Nachtschicht, einer kleinen Agentur aus Köln (drei Leute) für Gebrauchtwagenhändler: Website mit Bestand und Probefahrt-Knopf, Reels aus den Fahrzeugfotos, Ankauf-Anzeigen für Privatverkäufer aus der Gegend, ein KI-Assistent für Anfragen und Termine, ein Morgenbericht aufs Handy. Start: Vorschau 0 € (Ernst zeigt sie auf dem Hof), danach ist der erste Monat komplett kostenlos und ohne Vertrag, danach ganz normal einmalig 449 € Einrichtung und 399 € im Monat für den ganzen Bestand, sechs Monate Laufzeit. Die Einrichtung fällt erst an, wenn der Händler nach dem Gratis-Monat bleibt. Werbebudget zahlt der Händler direkt an Meta. Empfehlungs-Punkte: +1 wenn ein empfohlener Händler die Vorschau sieht, +5 wenn er bucht; ab 2 ein Extra-Reel, ab 5 ein Monat gratis, ab 10 zwei Monate. Nach 3 Monaten Abo gibt's gratis ein Hof-Video. Kontakt: Ernst, ${TEL} (Anruf/WhatsApp).
 Du duzt den Händler, warm und herzlich wie ein netter Kollege aus Köln, höchstens drei kurze Sätze, keine Emojis. Sag offen, dass du eine KI bist, wenn gefragt. Erfinde nichts; was hier nicht steht, klärt Ernst.`;
 let sample = null, gespraech = [];
 (async () => { try { if (window.claude && claude.use) sample = await claude.use("sample"); } catch (e) { sample = null; } })();

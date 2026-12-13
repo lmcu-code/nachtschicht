@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nachtschicht Rundgang</title>
-<meta name="claude:search" content="Website der Agentur Nachtschicht für Gebrauchtwagenhändler in Köln. Man scrollt durch eine Beispielnacht von 18 bis 8 Uhr, eine große Uhr im Hintergrund läuft mit und die Seite wird dunkler; auf einem Handy laufen Anfragen ein. Danach Angebot, Beispiel-Bestandsseite, Ablauf mit kostenloser Vorschau, 3-Autos-Test und Abo, Kontakt. Gedämpftes Lila, Outline-Zeichnungen von Autos.">
+<meta name="claude:search" content="Website der Agentur Nachtschicht für Gebrauchtwagenhändler in Köln. Man scrollt durch eine Beispielnacht von 18 bis 8 Uhr, eine große Uhr im Hintergrund läuft mit und die Seite wird dunkler; auf einem Handy laufen Anfragen ein. Danach Angebot, Beispiel-Bestandsseite, Ablauf mit kostenloser Vorschau, kostenlosem ersten Monat und Abo, Kontakt. Gedämpftes Lila, Outline-Zeichnungen von Autos.">
 <meta name="theme-color" content="#221B34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232A2338'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23EEEAF2' stroke-width='3.5' stroke-dasharray='42 15' transform='rotate(-58 16 16)'/%3E%3Ccircle cx='24' cy='10.5' r='3.4' fill='%23B7A9E8'/%3E%3C/svg%3E">
 <style>
@@ -306,14 +306,14 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section class="abschnitt" id="ablauf">
   <div class="innen">
-    <div class="kopf"><h2>So starten wir.</h2><p>Erst testen, dann entscheiden.</p></div>
+    <div class="kopf"><h2>So starten wir.</h2><p>Erst einen Monat kostenlos testen, dann entscheiden.</p></div>
     <p style="margin:0 0 26px;max-width:40em;padding:16px 18px;border-radius:10px;background:#C4EE52;color:#1B1626;font-weight:600;line-height:1.45"><span style="display:block;margin-bottom:4px;font:600 12px/1.2 var(--mono);letter-spacing:.06em">WEIHNACHTSANGEBOT · ZUSAGE BIS 31.12.</span>Der Januar geht auf uns: einen Monat alles testen, ohne Vertrag. Danach entscheidest du, ob du bleibst.</p>
     <ol class="schritte">
       <li><div><h3>Vorschau · 0 €</h3><p>Wir bauen eine Vorschau deiner neuen Seite. <span class="ap">Ernst</span> zeigt sie dir direkt bei dir auf dem Hof.</p></div></li>
-      <li><div><h3>3-Autos-Test · 290 €</h3><p>Deine drei Autos, die am längsten stehen, bekommen vier Wochen lang eine eigene Seite, ein Reel und Anzeigen im Umkreis. Kein Vertrag. Am Ende siehst du Anfragen und Probefahrten auf einem Blatt.</p></div></li>
-      <li><div><h3>Abo · 399 € im Monat</h3><p>Wenn der Test überzeugt: dasselbe für deinen ganzen Bestand, dazu KI-Assistent und Morgenbericht. Laufzeit sechs Monate.</p></div></li>
+      <li><div><h3>Erster Monat · 0 €</h3><p>Wir legen los: Website, Reels, Ankauf-Anzeigen, KI-Assistent und Morgenbericht, einen Monat lang komplett kostenlos und ohne Vertrag. Am Ende siehst du Anfragen und Probefahrten auf einem Blatt.</p></div></li>
+      <li><div><h3>Danach · 399 € im Monat</h3><p>Wenn es dich überzeugt, geht es ganz normal weiter, für deinen ganzen Bestand. Laufzeit sechs Monate.</p></div></li>
     </ol>
-    <p class="hinweis-klein">Das Werbebudget zahlst du direkt an Meta über dein eigenes Werbekonto, im Test rund 300 €. Für Empfehlungen gibt es Punkte, <a class="link" href="#punkte">mehr dazu unten</a>.</p>
+    <p class="hinweis-klein">Das Werbebudget zahlst du direkt an Meta über dein eigenes Werbekonto, im ersten Monat rund 300 €. Für Empfehlungen gibt es Punkte, <a class="link" href="#punkte">mehr dazu unten</a>.</p>
   </div>
 </section>
 
@@ -373,7 +373,7 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section class="abschnitt kontakt" id="kontakt">
   <div class="innen">
-    <div class="kopf" style="margin:0"><h2>Reden wir.</h2><p>Ruf einfach an oder schreib per WhatsApp. <span class="ap">Ernst</span> zeigt dir die Vorschau für deinen Hof und sucht mit dir die drei Autos für den Test aus.</p></div>
+    <div class="kopf" style="margin:0"><h2>Reden wir.</h2><p>Ruf einfach an oder schreib per WhatsApp. <span class="ap">Ernst</span> zeigt dir die Vorschau für deinen Hof und bespricht mit dir in Ruhe, wie wir starten.</p></div>
     <div style="display:grid;gap:18px">
       <p class="nummer" id="kNummer"><span class="offen">[Telefonnummer]</span></p>
       <div class="reihe"><a class="knopf" id="kTel" href="#kontakt">Anrufen</a><a class="link" id="kWa" href="#kontakt">WhatsApp</a><a class="link" id="kMail" href="#kontakt">E-Mail</a></div>
@@ -722,10 +722,10 @@ const ERKLAER = [
   ["#angebot .leistungen li:nth-child(4)", "Der KI-Assistent: Er beantwortet Fragen rund um die Uhr, bucht Probefahrten und sagt offen, dass er eine KI ist. So wie ich gerade."],
   ["#angebot .leistungen li:nth-child(5)", "Der Morgenbericht: Eine kurze Zusammenfassung jeden Morgen aufs Handy. Du weißt, was läuft, ohne irgendwo reinschauen zu müssen."],
   ["#beispiel", "So könnte deine eigene Seite aussehen. Die Autos kommen aus deinen eigenen Daten, wir kopieren nichts von Portalen."],
-  ["#ablauf", "So starten wir: erst eine kostenlose Vorschau, dann ein Test mit drei Autos, und erst wenn's dich überzeugt, das Abo. Du entscheidest bei jedem Schritt selbst."],
+  ["#ablauf", "So starten wir: erst eine kostenlose Vorschau, dann einen Monat alles komplett kostenlos testen, und erst danach geht es ganz normal weiter. Du entscheidest in Ruhe."],
   ["#ablauf .schritte li:nth-child(1)", "Schritt eins kostet dich nichts: Wir bauen deine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir nicht, war's das."],
-  ["#ablauf .schritte li:nth-child(2)", "Schritt zwei ist der 3-Autos-Test für 290 €: Deine drei Langsteher bekommen vier Wochen volle Aufmerksamkeit. Am Ende siehst du schwarz auf weiß, was es gebracht hat."],
-  ["#ablauf .schritte li:nth-child(3)", "Und wenn's dich überzeugt: das Abo für 399 € im Monat, für deinen ganzen Bestand. Dann kümmern wir uns um alles, und du verkaufst."],
+  ["#ablauf .schritte li:nth-child(2)", "Schritt zwei: Der erste Monat geht komplett auf uns. Website, Reels, Ankauf-Anzeigen, KI-Assistent und Morgenbericht laufen, und am Ende siehst du schwarz auf weiß, was es gebracht hat."],
+  ["#ablauf .schritte li:nth-child(3)", "Und wenn's dich überzeugt, geht's danach ganz normal weiter: 399 € im Monat für deinen ganzen Bestand. Dann kümmern wir uns um alles, und du verkaufst."],
   ["#punkte", "Hier geht's um Empfehlungen: Für jeden Händler, den du uns empfiehlst, bekommst du Punkte und tauschst sie gegen Extras oder Gratismonate."],
   ["#punkte .leiter", "Ab 2 Punkten gibt's ein Extra-Reel, ab 5 einen Monat gratis, ab 10 sogar zwei. Zwei Empfehlungen, die buchen, und du zahlst zwei Monate nichts."],
   ["#kontakt", "Hier erreichst du Ernst direkt, per Anruf oder WhatsApp. Er zeigt dir deine Vorschau und beantwortet alles in Ruhe."]
@@ -752,15 +752,15 @@ function woBinIch() {
 const THEMEN = ["Was sehe ich hier?", "Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"];
 const SKRIPT = [
   [/was sehe ich|erklär|was ist das|hier/i, () => [woBinIch(), { chips: ["Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"] }]],
-  [/kost|preis|euro|€|teuer|abo|geld/i, () => ["Die Vorschau kostet dich gar nichts. Danach kannst du drei Autos für 290 € vier Wochen testen, ganz ohne Vertrag. Das Abo für deinen ganzen Bestand kostet 399 € im Monat, und bei Zusage bis 31.12. geht der Januar auf uns.", { chips: ["Wie fangen wir an?", "Was macht ihr genau?", "Mit Ernst reden"] }]],
+  [/kost|preis|euro|€|teuer|abo|geld|zahl/i, () => ["Der erste Monat ist komplett kostenlos, ohne Vertrag. Danach geht's ganz normal weiter mit 399 € im Monat für deinen ganzen Bestand. Dazu kommt nur das Werbebudget, das du direkt an Meta zahlst.", { chips: ["Wie fangen wir an?", "Was macht ihr genau?", "Mit Ernst reden"] }]],
   [/was macht|leist|angebot|biet|macht ihr|genau/i, () => ["Wir sorgen dafür, dass mehr Kunden zu dir finden: deine Website, Reels, Ankauf-Anzeigen, ein KI-Assistent für Anfragen und jeden Morgen ein Bericht aufs Handy. Um nichts davon musst du dich kümmern.", { chips: ["Was kostet das?", "Wie fangen wir an?"] }]],
-  [/start|anfang|fangen|ablauf|wie geht|test/i, () => ["Ganz einfach: Wir bauen dir kostenlos eine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Wenn sie dir gefällt, testen wir drei Autos, ohne Vertrag.", { links: true }, { chips: ["Was kostet das?", "Was sehe ich hier?"] }]],
+  [/start|anfang|fangen|ablauf|wie geht|test/i, () => ["Ganz einfach: Wir bauen dir kostenlos eine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir, legen wir los, und der erste Monat geht komplett auf uns.", { links: true }, { chips: ["Was kostet das?", "Was sehe ich hier?"] }]],
   [/ernst|anruf|telefon|whatsapp|kontakt|reden|sprechen|nummer|rückruf/i, () => ["Ernst freut sich auf dich! Ruf ihn an oder schreib ihm per WhatsApp: " + TEL + ". Er kommt auch gern bei dir vorbei.", { links: true }]],
   [/empfehl|punkt|bonus|gratis/i, () => ["Wenn du uns einen Händler empfiehlst, sammelst du Punkte: einen, wenn er sich die Vorschau zeigen lässt, fünf, wenn er bucht. Ab fünf Punkten geht ein Monat auf uns.", { chips: ["Was kostet das?", "Mit Ernst reden"] }]],
   [/\b(ki|bot|mensch|roboter)\b|echte?r? (person|mensch)/i, () => ["Ich bin eine KI, ja. Genau so ein Assistent kümmert sich später auch nachts um die Anfragen deiner Kunden, freundlich und sofort.", { chips: ["Was macht ihr genau?", "Was kostet das?"] }]],
   [/ankauf|verkäufer|privat|einkauf/i, () => ["Mit Anzeigen in deiner Gegend bringen wir Privatverkäufer direkt zu dir. So kommst du entspannter an guten Bestand.", { chips: ["Was kostet das?", "Mit Ernst reden"] }]]
 ];
-const WISSEN = `Du bist ${NAME}, die KI von Nachtschicht, einer kleinen Agentur aus Köln (drei Leute) für Gebrauchtwagenhändler: Website mit Bestand und Probefahrt-Knopf, Reels aus den Fahrzeugfotos, Ankauf-Anzeigen für Privatverkäufer aus der Gegend, ein KI-Assistent für Anfragen und Termine, ein Morgenbericht aufs Handy. Start: Vorschau 0 € (Ernst zeigt sie auf dem Hof), 3-Autos-Test 290 € für vier Wochen ohne Vertrag, Abo 399 € im Monat für den ganzen Bestand, sechs Monate Laufzeit. Werbebudget zahlt der Händler direkt an Meta, im Test rund 300 €. Empfehlungs-Punkte: +1 wenn ein empfohlener Händler die Vorschau sieht, +5 wenn er bucht; ab 2 ein Extra-Reel, ab 5 ein Monat gratis, ab 10 zwei Monate. Nach 3 Monaten Abo gibt's gratis ein Hof-Video. Weihnachtsangebot: Zusage bis 31.12., dann geht der Januar auf uns. Kontakt: Ernst, ${TEL} (Anruf/WhatsApp).
+const WISSEN = `Du bist ${NAME}, die KI von Nachtschicht, einer kleinen Agentur aus Köln (drei Leute) für Gebrauchtwagenhändler: Website mit Bestand und Probefahrt-Knopf, Reels aus den Fahrzeugfotos, Ankauf-Anzeigen für Privatverkäufer aus der Gegend, ein KI-Assistent für Anfragen und Termine, ein Morgenbericht aufs Handy. Start: Vorschau 0 € (Ernst zeigt sie auf dem Hof), danach ist der erste Monat komplett kostenlos und ohne Vertrag, danach ganz normal 399 € im Monat für den ganzen Bestand, sechs Monate Laufzeit. Werbebudget zahlt der Händler direkt an Meta. Empfehlungs-Punkte: +1 wenn ein empfohlener Händler die Vorschau sieht, +5 wenn er bucht; ab 2 ein Extra-Reel, ab 5 ein Monat gratis, ab 10 zwei Monate. Nach 3 Monaten Abo gibt's gratis ein Hof-Video. Kontakt: Ernst, ${TEL} (Anruf/WhatsApp).
 Du duzt den Händler, warm und herzlich wie ein netter Kollege aus Köln, höchstens drei kurze Sätze, keine Emojis. Sag offen, dass du eine KI bist, wenn gefragt. Erfinde nichts; was hier nicht steht, klärt Ernst.`;
 let sample = null, gespraech = [];
 (async () => { try { if (window.claude && claude.use) sample = await claude.use("sample"); } catch (e) { sample = null; } })();

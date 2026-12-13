@@ -602,6 +602,13 @@ NS.demos.forEach(d => { const p = neu("p"); p.appendChild(document.createTextNod
 .eingabe{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--linie)}
 .eingabe input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1.5px solid var(--linie);border-radius:12px;background:rgba(14,11,22,.5);color:var(--ink);font:400 16px/1 var(--disp)}
 .eingabe button{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--lime,var(--lila));color:var(--tief);font:700 15px/1 var(--disp);cursor:pointer}
+@media (max-width:899px){
+  .nox.held{--nx-s:118px;--nx-r:8px;--nx-t:auto;--nx-b:10px}
+  .nox.dock{--nx-s:84px;--nx-r:6px;--nx-b:8px}
+  .nox.dock.oben{--nx-s:72px;--nx-t:calc(var(--nav) + 6px);--nx-b:auto}
+  .blase{padding:10px 13px 11px;font-size:14.5px;line-height:1.36}
+  .blase .wahl{margin-top:9px}
+}
 @media (hover:hover){.blase button:hover,.eingabe button:hover{filter:brightness(1.12)}.schnell button:hover{border-color:var(--lila)}}
 </style>
 <div class="nox held" id="nox" role="button" tabindex="0" aria-label="Nox, dein Begleiter: Chat öffnen"></div>
@@ -730,7 +737,13 @@ function sag(text, wahl = [], dauer) {
 }
 function platziereBlase() {
   const r = box.getBoundingClientRect(), held = box.classList.contains("held"), breit = innerWidth >= 900;
-  blase.style.left = blase.style.right = blase.style.top = blase.style.bottom = "";
+  blase.style.left = blase.style.right = blase.style.top = blase.style.bottom = blase.style.maxWidth = "";
+  if (!breit) { // Handy: schmaler Streifen direkt neben Nox
+    blase.style.left = "10px"; blase.style.right = Math.max(10, innerWidth - r.left + 2) + "px"; blase.style.maxWidth = "none";
+    if (box.classList.contains("oben")) { blase.style.top = (r.top + 2) + "px"; blase.style.borderRadius = "18px 6px 18px 18px"; }
+    else { blase.style.bottom = Math.max(8, innerHeight - r.bottom + 6) + "px"; blase.style.borderRadius = "18px 18px 6px 18px"; }
+    return;
+  }
   if (held) { blase.style.right = Math.max(16, innerWidth - r.right + r.width * .12) + "px"; blase.style.top = (r.bottom - (breit ? 10 : 2)) + "px"; blase.style.borderRadius = "18px 6px 18px 18px"; }
   else { blase.style.right = "16px"; blase.style.bottom = (innerHeight - r.top + 4) + "px"; blase.style.borderRadius = "18px 18px 6px 18px"; }
 }
@@ -783,10 +796,12 @@ document.getElementById("bZu").onclick = () => { blase.classList.remove("an"); c
   if (box.classList.contains("dock") && ++weggeklickt >= 3 && !leise) { leise = true; zwinkern = 1; setTimeout(() => sag("Alles klar, ich bin still. Tipp mich einfach an, wenn du mich brauchst.", [], 5000), 400); } };
 function modus() { if (chat.classList.contains("auf")) return; const held = scrollY < innerHeight * .35; box.classList.toggle("held", held); box.classList.toggle("dock", !held);
   if (!held && blase.classList.contains("an") && bWahl.children.length) blase.classList.remove("an");
-  if (held) aktuell = null; }
+  if (held) { aktuell = null; if (blase.classList.contains("an") && !bWahl.children.length) { blase.classList.remove("an"); clearInterval(tipper); spricht = 0; } }
+  const n = document.getElementById("nacht"), nr = n ? n.getBoundingClientRect() : null;
+  box.classList.toggle("oben", !held && innerWidth < 900 && !!nr && nr.top < innerHeight * .3 && nr.bottom > innerHeight * .7); }
 addEventListener("scroll", modus, { passive: true }); modus();
 setTimeout(() => { box.classList.add("da"); winken = 1.4; huepfen = .9; freuen(1600);
-  setTimeout(() => { if (box.classList.contains("held")) sag(`Hey, schön, dass du da bist! Ich bin ${NAME}, die KI von Nachtschicht. Komm, ich zeig dir kurz, was nachts auf deinem Hof passiert.`,
+  setTimeout(() => { if (box.classList.contains("held")) sag(innerWidth < 900 ? `Hey, schön, dass du da bist! Ich bin ${NAME}. Soll ich dich kurz rumführen?` : `Hey, schön, dass du da bist! Ich bin ${NAME}, die KI von Nachtschicht. Komm, ich zeig dir kurz, was nachts auf deinem Hof passiert.`,
     [["Zeig mal", () => { blase.classList.remove("an"); document.getElementById("feierabend").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }], ["Ich hab eine Frage", oeffneChat, true]], 0); }, 900); }, 500);
 
 /* ---------- Chat ---------- */

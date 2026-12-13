@@ -712,7 +712,7 @@ setTimeout(() => { start.classList.add("da"); winken = 1.3; huepfen = .8; freuen
 /* ---------- Was gerade auf der Seite zu sehen ist ---------- */
 const ERKLAER = [
   ["#start", "Du bist ganz am Anfang. Scroll einfach runter: Du erlebst eine Nacht auf deinem Hof, und die Uhr im Hintergrund läuft mit."],
-  ["#feierabend", "Hier siehst du, was Stehzeit kostet: Jeder Tag, den ein Auto auf dem Hof steht, kostet dich grob 25 €, und im Schnitt steht ein Gebrauchter 56 Tage. Genau da setzen wir an."],
+  ["#feierabend", "Hier siehst du, was Stehzeit kostet: Jeder Tag, den ein Auto auf dem Hof steht, kostet dich grob 25 €, und im Schnitt steht ein Gebrauchter 56 Tage. Tipp unten auf „Was sind die 25 €?“, dann erklär ich dir, woher das kommt und wie wir da ansetzen."],
   ["#nacht", "Das ist eine Beispielnacht auf deinem Handy: Website, Reels, Ankauf-Anfragen und der KI-Assistent arbeiten, während du schläfst."],
   ["#morgen", "Das ist dein Morgenbericht. Jeden Morgen siehst du auf einen Blick, wie viele Anfragen kamen, welche Termine stehen und wen du zurückrufen solltest."],
   ["#angebot", "Das sind unsere fünf Bausteine: Website, Reels, Ankauf, KI-Assistent und Morgenbericht. Um nichts davon musst du dich kümmern."],
@@ -750,16 +750,50 @@ function woBinIch() {
 
 /* ---------- Chat ---------- */
 const THEMEN = ["Was sehe ich hier?", "Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"];
-const SKRIPT = [
-  [/was sehe ich|erklär|was ist das|hier/i, () => [woBinIch(), { chips: ["Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"] }]],
-  [/kost|preis|euro|€|teuer|abo|geld|zahl/i, () => ["Der erste Monat ist komplett kostenlos, ohne Vertrag. Bleibst du danach, geht's ganz normal weiter: einmalig 449 € für die Einrichtung und 399 € im Monat für deinen ganzen Bestand. Dazu kommt nur das Werbebudget, das du direkt an Meta zahlst.", { chips: ["Wie fangen wir an?", "Was macht ihr genau?", "Mit Ernst reden"] }]],
-  [/was macht|leist|angebot|biet|macht ihr|genau/i, () => ["Wir sorgen dafür, dass mehr Kunden zu dir finden: deine Website, Reels, Ankauf-Anzeigen, ein KI-Assistent für Anfragen und jeden Morgen ein Bericht aufs Handy. Um nichts davon musst du dich kümmern.", { chips: ["Was kostet das?", "Wie fangen wir an?"] }]],
-  [/start|anfang|fangen|ablauf|wie geht|test/i, () => ["Ganz einfach: Wir bauen dir kostenlos eine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir, legen wir los, und der erste Monat geht komplett auf uns.", { links: true }, { chips: ["Was kostet das?", "Was sehe ich hier?"] }]],
-  [/ernst|anruf|telefon|whatsapp|kontakt|reden|sprechen|nummer|rückruf/i, () => ["Ernst freut sich auf dich! Ruf ihn an oder schreib ihm per WhatsApp: " + TEL + ". Er kommt auch gern bei dir vorbei.", { links: true }]],
-  [/empfehl|punkt|bonus|gratis/i, () => ["Wenn du uns einen Händler empfiehlst, sammelst du Punkte: einen, wenn er sich die Vorschau zeigen lässt, fünf, wenn er bucht. Ab fünf Punkten geht ein Monat auf uns.", { chips: ["Was kostet das?", "Mit Ernst reden"] }]],
-  [/\b(ki|bot|mensch|roboter)\b|echte?r? (person|mensch)/i, () => ["Ich bin eine KI, ja. Genau so ein Assistent kümmert sich später auch nachts um die Anfragen deiner Kunden, freundlich und sofort.", { chips: ["Was macht ihr genau?", "Was kostet das?"] }]],
-  [/ankauf|verkäufer|privat|einkauf/i, () => ["Mit Anzeigen in deiner Gegend bringen wir Privatverkäufer direkt zu dir. So kommst du entspannter an guten Bestand.", { chips: ["Was kostet das?", "Mit Ernst reden"] }]]
+/* Antworten nach Themen. Passen mehrere, antwortet Nox auf die zwei wichtigsten zusammen. */
+const KONTAKT = { links: true };
+const THEMA = [
+  { id: "stehzeit", prio: 9, re: /steh ?zeit|standtag|stand ?zeit|steh(t|en)|25 ?€|25\)|\b25\b|pro tag|am tag|wertverlust|kapital|gebunden/i,
+    text: "Die 25 € zahlst du nicht als Rechnung, die kosten dich still: Solange ein Auto auf dem Hof steht, steckt dein Geld darin fest, oft finanziert, also mit Zinsen. Dazu verliert das Auto jeden Tag an Wert, und Stellplatz, Versicherung und Pflege laufen weiter. Der DAT rechnet das auf rund 25 € pro Auto und Tag hoch. Bei zehn Autos auf dem Hof sind das um die 250 € am Tag, ohne dass du es auf einer Rechnung siehst.",
+    chips: ["Wie löst ihr das?", "Was kostet das?"] },
+  { id: "loesung", prio: 8, re: /ansetz|setzt ihr (an|ab)|wo setzt|lösung|löst|loest|problem|warum (ihr|euch|sollte)|wieso (ihr|euch|sollte)|was bringt|bringt (mir|das)|mehrwert|nutzen|helft|hilft (mir|ihr)|wie (macht|schafft)|schneller verkauf/i,
+    text: "Genau da setzen wir an: Je schneller ein Auto verkauft ist, desto weniger kostet es dich. Wir sorgen dafür, dass mehr passende Leute deine Autos früher sehen, über deine Website bei Google, Reels und Anzeigen in deiner Gegend. Keine Anfrage bleibt liegen, weil der KI-Assistent sofort antwortet, auch nachts. Und jeden Morgen siehst du, was gelaufen ist.\nSchon zehn Tage weniger Stehzeit bei einem einzigen Auto sind rund 250 €. Warum wir? Weil du nichts selbst machen musst: Wir bauen, pflegen und messen alles für dich, und du testest es erst einen Monat kostenlos. Bringt's dir nichts, zahlst du nichts.",
+    chips: ["Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"] },
+  { id: "hier", prio: 7, re: /was sehe ich|was ist das hier|erklär mir (das|was)/i,
+    fn: () => woBinIch(), chips: ["Was kostet das?", "Wie fangen wir an?", "Mit Ernst reden"] },
+  { id: "preis", prio: 6, re: /was kostet (das|es|ihr|euer)|preis|teuer|abo|monatlich|im monat|einrichtung|setup|was (muss|zahl) ich|zahlen\?|kosten\?|kostet das/i,
+    text: "Der erste Monat ist komplett kostenlos, ohne Vertrag. Bleibst du danach, geht's ganz normal weiter: einmalig 449 € für die Einrichtung und 399 € im Monat für deinen ganzen Bestand. Dazu kommt nur das Werbebudget, das du direkt an Meta zahlst.",
+    chips: ["Wie fangen wir an?", "Wie löst ihr das?", "Mit Ernst reden"] },
+  { id: "start", prio: 5, re: /start|anfang|fangen|ablauf|wie geht|vorschau|loslegen/i,
+    text: "Ganz einfach: Wir bauen dir kostenlos eine Vorschau, und Ernst zeigt sie dir direkt bei dir auf dem Hof. Gefällt sie dir, legen wir los, und der erste Monat geht komplett auf uns.",
+    extra: KONTAKT, chips: ["Was kostet das?", "Was sehe ich hier?"] },
+  { id: "leistung", prio: 4, re: /was macht|leistung|angebot|bietet|macht ihr|bausteine|reels|website/i,
+    text: "Wir sorgen dafür, dass mehr Kunden zu dir finden: deine Website, Reels, Ankauf-Anzeigen, ein KI-Assistent für Anfragen und jeden Morgen ein Bericht aufs Handy. Um nichts davon musst du dich kümmern.",
+    chips: ["Wie löst ihr das?", "Was kostet das?"] },
+  { id: "ankauf", prio: 4, re: /ankauf|verkäufer|privat|einkauf|inzahlung/i,
+    text: "Mit Anzeigen in deiner Gegend bringen wir Privatverkäufer direkt zu dir. So kommst du entspannter an guten Bestand.",
+    chips: ["Was kostet das?", "Mit Ernst reden"] },
+  { id: "punkte", prio: 4, re: /empfehl|punkt|bonus|prämie/i,
+    text: "Wenn du uns einen Händler empfiehlst, sammelst du Punkte: einen, wenn er sich die Vorschau zeigen lässt, fünf, wenn er bucht. Ab fünf Punkten geht ein Monat auf uns.",
+    chips: ["Was kostet das?", "Mit Ernst reden"] },
+  { id: "ki", prio: 3, re: /\b(ki|bot|mensch|roboter)\b|echte?r? (person|mensch)/i,
+    text: "Ich bin eine KI, ja. Genau so ein Assistent kümmert sich später auch nachts um die Anfragen deiner Kunden, freundlich und sofort.",
+    chips: ["Was macht ihr genau?", "Was kostet das?"] },
+  { id: "ernst", prio: 2, re: /ernst|anruf|telefon|whatsapp|kontakt|reden|sprechen|nummer|rückruf|termin/i,
+    text: "Ernst freut sich auf dich! Ruf ihn an oder schreib ihm per WhatsApp: " + TEL + ". Er kommt auch gern bei dir vorbei.",
+    extra: KONTAKT }
 ];
+function antwortAusThemen(f) {
+  const treffer = THEMA.filter(t => t.re.test(f)).sort((a, b) => b.prio - a.prio).slice(0, 2);
+  if (!treffer.length) return null;
+  const teile = [];
+  treffer.forEach(t => String(t.fn ? t.fn() : t.text).split("\n").forEach(s => teile.push(s)));
+  const extra = treffer.find(t => t.extra); if (extra) teile.push(extra.extra);
+  const gefragt = new Set(treffer.flatMap(t => [t.id]));
+  const chips = [...new Set(treffer.flatMap(t => t.chips || []))].filter(ch => !(ch === "Wie löst ihr das?" && gefragt.has("loesung")) && !(ch === "Was kostet das?" && gefragt.has("preis"))).slice(0, 3);
+  if (chips.length) teile.push({ chips });
+  return teile;
+}
 const WISSEN = `Du bist ${NAME}, die KI von Nachtschicht, einer kleinen Agentur aus Köln (drei Leute) für Gebrauchtwagenhändler: Website mit Bestand und Probefahrt-Knopf, Reels aus den Fahrzeugfotos, Ankauf-Anzeigen für Privatverkäufer aus der Gegend, ein KI-Assistent für Anfragen und Termine, ein Morgenbericht aufs Handy. Start: Vorschau 0 € (Ernst zeigt sie auf dem Hof), danach ist der erste Monat komplett kostenlos und ohne Vertrag, danach ganz normal einmalig 449 € Einrichtung und 399 € im Monat für den ganzen Bestand, sechs Monate Laufzeit. Die Einrichtung fällt erst an, wenn der Händler nach dem Gratis-Monat bleibt. Werbebudget zahlt der Händler direkt an Meta. Empfehlungs-Punkte: +1 wenn ein empfohlener Händler die Vorschau sieht, +5 wenn er bucht; ab 2 ein Extra-Reel, ab 5 ein Monat gratis, ab 10 zwei Monate. Nach 3 Monaten Abo gibt's gratis ein Hof-Video. Kontakt: Ernst, ${TEL} (Anruf/WhatsApp).
 Du duzt den Händler, warm und herzlich wie ein netter Kollege aus Köln, höchstens drei kurze Sätze, keine Emojis. Sag offen, dass du eine KI bist, wenn gefragt. Erfinde nichts; was hier nicht steht, klärt Ernst.`;
 let sample = null, gespraech = [];
@@ -781,8 +815,7 @@ function nutzer(text) { const b = el("div", "nx-msg nx-msg--du"); b.append(el("p
 async function frageStellen(f) {
   f = String(f || "").trim(); if (!f) return; feld.value = ""; nutzer(f); gespraech.push({ role: "user", content: f });
   const t = el("div", "nx-msg nx-tippt"); t.innerHTML = "<i></i><i></i><i></i>"; verlauf.append(t); nachUnten(); stimmung = "denkt";
-  const treffer = SKRIPT.find(([re]) => re.test(f));
-  let teile = treffer ? treffer[1]() : null;
+  let teile = antwortAusThemen(f);
   if (!teile && sample) {
     try { const r = await sample([{ role: "user", content: WISSEN + "\n\nGespräch:\n" + gespraech.slice(-8).map(m => (m.role === "user" ? "Händler: " : "Nox: ") + m.content).join("\n") + "\n\nAntworte jetzt als Nox." }], { modelTier: "quick", cache: false });
       if (r && r.text) teile = [r.text.trim(), { chips: THEMEN.slice(1) }]; } catch (e) { if (e && e.code === "not_granted") sample = null; }
@@ -793,7 +826,8 @@ async function frageStellen(f) {
   freuen(1500); nicken = .7;
 }
 function begruessen() {
-  sagNox([`Hey, ich bin ${NAME}, die KI von Nachtschicht 👋`, woBinIch(), "Frag mich einfach alles, oder tipp unten auf eine Frage.", { chips: THEMEN.slice(1).concat(["Was macht ihr genau?"]) }], true);
+  const k = woBinIch(), steh = k.includes("Stehzeit");
+  sagNox([`Hey, ich bin ${NAME}, die KI von Nachtschicht 👋`, k, "Frag mich einfach alles, oder tipp unten auf eine Frage.", { chips: steh ? ["Was sind die 25 €?", "Wie löst ihr das?", "Was kostet das?"] : ["Was kostet das?", "Wie löst ihr das?", "Wie fangen wir an?", "Mit Ernst reden"] }], true);
 }
 let letzterKontext = "";
 const offen = () => !fenster.hidden;
